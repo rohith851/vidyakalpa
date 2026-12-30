@@ -1,0 +1,2173 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VIDYAKALPA — Where Knowledge Meets Imagination</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            golden: '#B78A52',
+            'golden-dark': '#9E7442',
+            ivory: '#F5F1EB',
+            'ivory-light': '#FAF8F5',
+            coffee: '#5B4636',
+            champagne: '#D9BD98',
+            charcoal: '#292723',
+            slateDeep: '#0F172A',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            'editorial': '0 24px 60px -20px rgba(91, 70, 54, 0.14)',
+            'gold-glow': '0 10px 28px -8px rgba(183, 138, 82, 0.45)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #F5F1EB;
+      color: #292723;
+      overflow-x: hidden;
+    }
+
+    @keyframes subtlePan {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    .hero-fallback-bg {
+      background: radial-gradient(circle at 20% 30%, #2c231b 0%, #171310 45%, #0F172A 100%);
+      background-size: 200% 200%;
+      animation: subtlePan 18s ease infinite;
+    }
+
+    .hero-grid-overlay {
+      background-image:
+        linear-gradient(rgba(217, 189, 152, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(217, 189, 152, 0.05) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+
+    #navbar {
+      transition: background-color 0.35s ease, border-color 0.35s ease, backdrop-filter 0.35s ease, padding 0.35s ease;
+    }
+    #navbar.scrolled {
+      background-color: rgba(245, 241, 235, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(217, 189, 152, 0.65);
+      padding-top: 0.75rem;
+      padding-bottom: 0.75rem;
+      box-shadow: 0 10px 30px -15px rgba(91, 70, 54, 0.12);
+    }
+    #navbar.scrolled .nav-link {
+      color: #5B4636;
+    }
+    #navbar.scrolled .nav-link:hover {
+      color: #B78A52;
+    }
+    #navbar.scrolled .brand-title {
+      color: #5B4636;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .custom-h-scroll::-webkit-scrollbar {
+      height: 8px;
+    }
+    .custom-h-scroll::-webkit-scrollbar-track {
+      background: rgba(217, 189, 152, 0.28);
+      border-radius: 9999px;
+    }
+    .custom-h-scroll::-webkit-scrollbar-thumb {
+      background: #B78A52;
+      border-radius: 9999px;
+      border: 2px solid #F5F1EB;
+    }
+    .custom-h-scroll::-webkit-scrollbar-thumb:hover {
+      background: #9E7442;
+    }
+    .custom-h-scroll {
+      scrollbar-width: thin;
+      scrollbar-color: #B78A52 rgba(217, 189, 152, 0.28);
+    }
+
+    @keyframes modalReveal {
+      from { opacity: 0; transform: translateY(16px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .modal-reveal {
+      animation: modalReveal 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .auth-input:focus {
+      outline: none;
+      border-color: #B78A52;
+      box-shadow: 0 0 0 3px rgba(183, 138, 82, 0.18);
+    }
+  </style>
+</head>
+
+<body id="top" class="font-sans antialiased selection:bg-champagne/40 selection:text-coffee">
+
+  <!-- ==================== 1. STICKY MINIMAL NAVIGATION BAR ==================== -->
+  <header id="navbar" class="fixed top-0 inset-x-0 z-50 px-5 sm:px-8 lg:px-12 py-5 border-b border-transparent">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
+
+      <!-- Left: Lotus & Book SVG Logo + Brand Name -->
+      <a href="#top" onclick="showHome(event)" class="flex items-center gap-3 group shrink-0">
+        <div class="w-10 h-8 sm:w-11 sm:h-9 transition-transform duration-300 group-hover:scale-105">
+          <svg viewBox="0 0 300 240" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+            <circle cx="114" cy="40" r="4.5" fill="#B78A52" />
+            <circle cx="150" cy="34" r="5" fill="#B78A52" />
+            <circle cx="186" cy="40" r="4.5" fill="#B78A52" />
+            <path d="M150 156 C122 126, 118 82, 150 52 C182 82, 178 126, 150 156 Z" stroke="#B78A52" stroke-width="5" stroke-linejoin="round" />
+            <path d="M150 156 C112 142, 88 106, 98 68 C130 72, 150 108, 150 156 Z" stroke="#B78A52" stroke-width="4.5" stroke-linejoin="round" />
+            <path d="M150 156 C188 142, 212 106, 202 68 C170 72, 150 108, 150 156 Z" stroke="#B78A52" stroke-width="4.5" stroke-linejoin="round" />
+            <path d="M48 122 L48 168 C88 156, 128 166, 150 204 C172 166, 212 156, 252 168 L252 122" stroke="#B78A52" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+            <line x1="150" y1="156" x2="150" y2="204" stroke="#B78A52" stroke-width="5" stroke-linecap="round" />
+          </svg>
+        </div>
+        <span class="brand-title font-serif text-xl sm:text-2xl font-semibold tracking-wide text-ivory transition-colors">
+          VIDYAKALPA
+        </span>
+      </a>
+
+      <!-- Center/Right: Desktop Navigation Links -->
+      <nav class="hidden md:flex items-center gap-7 lg:gap-9 text-sm font-medium">
+        <a href="#categories" onclick="showHome(event, 'categories')" class="nav-link text-ivory/90 hover:text-champagne transition">Categories</a>
+        <button type="button" onclick="openHelpModal()" class="nav-link text-ivory/90 hover:text-champagne transition">Help Desk</button>
+        <a href="#legal" class="nav-link text-ivory/90 hover:text-champagne transition">Privacy & Terms</a>
+        <a href="#auth" id="navLoginLink" data-auth-tab="login" class="nav-link text-ivory/90 hover:text-champagne transition">Login</a>
+      </nav>
+
+      <!-- Right: Primary account action + Mobile Menu Toggle -->
+      <div class="flex items-center gap-3">
+        <a href="#auth" id="mobileHeaderLoginLink" data-auth-tab="login"
+           class="md:hidden inline-flex items-center justify-center rounded-full border border-ivory/35 px-3 py-2 text-xs font-semibold text-ivory transition hover:bg-ivory/10">
+          Login
+        </a>
+        <a href="#auth" id="navTryNowBtn" data-auth-tab="register"
+           class="inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-champagne text-charcoal hover:bg-golden hover:text-ivory-light text-xs sm:text-sm font-semibold tracking-wide shadow-sm transition-all duration-300 active:scale-95">
+          Register
+        </a>
+        <button id="mobileMenuBtn" type="button" aria-label="Open menu"
+                class="md:hidden p-2 rounded-lg text-ivory border border-ivory/25 hover:bg-ivory/10 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobileMenu" class="hidden md:hidden mt-3 mx-auto max-w-7xl rounded-2xl bg-ivory-light border border-champagne/80 shadow-editorial p-4 flex flex-col gap-3 text-sm font-medium text-coffee">
+      <a href="#categories" onclick="showHome(event, 'categories'); toggleMobileMenu(false);" class="px-3 py-2 rounded-lg hover:bg-ivory transition mobile-nav-link">Categories</a>
+      <button type="button" onclick="openHelpModal(); toggleMobileMenu(false);" class="text-left px-3 py-2 rounded-lg hover:bg-ivory transition">Help Desk</button>
+      <a href="#legal" class="px-3 py-2 rounded-lg hover:bg-ivory transition mobile-nav-link">Privacy & Terms</a>
+      <a href="#auth" id="mobileLoginLink" data-auth-tab="login" class="px-3 py-2 rounded-lg hover:bg-ivory transition mobile-nav-link">Login</a>
+    </div>
+  </header>
+
+  <!-- ==================== 2. FULL-BLEED INTERACTIVE HERO SECTION ==================== -->
+  <section id="hero" class="relative w-full h-screen min-h-[680px] flex items-center justify-center overflow-hidden hero-fallback-bg text-ivory">
+
+    <div id="heroMediaWrap" class="absolute inset-[-4%] w-[108%] h-[108%] will-change-transform transition-transform duration-200 ease-out">
+      <video id="heroVideo"
+             class="w-full h-full object-cover opacity-75"
+             src="Gearbox Exploded View - Parts Separation.mp4"
+             autoplay
+             loop
+             muted
+             playsinline
+             preload="auto">
+      </video>
+    </div>
+
+    <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#0F172A]/65 via-[#171310]/45 to-[#0F172A]/85"></div>
+    <div class="pointer-events-none absolute inset-0 hero-grid-overlay"></div>
+    <div class="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[520px] h-[520px] rounded-full bg-golden/10 blur-3xl"></div>
+
+    <div id="heroContent" class="relative z-10 text-center px-6 max-w-4xl mx-auto will-change-transform">
+      <p class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-champagne/40 bg-[#0F172A]/40 backdrop-blur-sm text-champagne text-xs font-medium tracking-[0.2em] uppercase mb-6">
+        <span class="w-1.5 h-1.5 rounded-full bg-golden animate-pulse"></span>
+        LEARN &bull; GROW &bull; INSPIRE
+      </p>
+
+      <h1 class="font-serif text-5xl sm:text-6xl md:text-7xl lg:text-[5.25rem] font-normal tracking-tight leading-[1.05] text-ivory drop-shadow-sm">
+        Where Knowledge<br />
+        <span class="italic text-champagne">Meets Imagination</span>
+      </h1>
+
+      <p class="mt-6 text-sm sm:text-base md:text-lg text-ivory/80 max-w-2xl mx-auto font-light leading-relaxed">
+        Empowering Minds with Knowledge, Creativity and Confidence. Explore deeply engineered visual learning across Medical, Electrical, Mechanics, Automobiles, and Micro Parts / CPUs.
+      </p>
+
+      <div class="mt-9 flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="#auth" id="heroLoginBtn"
+           class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-golden hover:bg-golden-dark text-ivory-light text-sm font-semibold tracking-wide shadow-gold-glow transition-all duration-300 transform hover:-translate-y-0.5 active:scale-95">
+          Login / Register
+        </a>
+        <a href="#categories"
+           class="w-full sm:w-auto px-8 py-3.5 rounded-full border border-champagne/60 hover:border-champagne bg-ivory/5 hover:bg-ivory/15 backdrop-blur-sm text-ivory text-sm font-medium tracking-wide transition-all duration-300">
+          Explore Fields
+        </a>
+      </div>
+    </div>
+
+    <div class="absolute bottom-6 inset-x-6 sm:inset-x-10 lg:inset-x-12 z-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-ivory/75">
+      <div class="flex items-center gap-3">
+        <a href="https://github.com/rohith851" target="_blank" rel="noopener noreferrer" aria-label="Rohith Gudipudi on GitHub"
+           class="w-9 h-9 rounded-full border border-ivory/20 bg-[#0F172A]/40 backdrop-blur-sm flex items-center justify-center hover:border-golden hover:text-champagne transition">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.1c-3.1.68-3.76-1.32-3.76-1.32-.5-1.3-1.24-1.65-1.24-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 1.71 2.63 1.22 3.27.93.1-.73.39-1.22.71-1.5-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.22 1.16-3-.12-.29-.5-1.43.11-2.98 0 0 .95-.3 3.05 1.15a10.6 10.6 0 0 1 5.56 0c2.11-1.45 3.05-1.15 3.05-1.15.61 1.55.23 2.69.11 2.98.72.78 1.16 1.78 1.16 3 0 4.29-2.62 5.23-5.12 5.51.4.35.76 1.03.76 2.08v3.1c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9z"/></svg>
+        </a>
+        <a href="https://www.instagram.com/rohith_0751?fqnt=MWZhdTVsbHI0MmM3cA==" target="_blank" rel="noopener noreferrer" aria-label="Rohith Gudipudi on Instagram"
+           class="w-9 h-9 rounded-full border border-ivory/20 bg-[#0F172A]/40 backdrop-blur-sm flex items-center justify-center hover:border-golden hover:text-champagne transition">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4zm9.75 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg>
+        </a>
+        <a href="https://www.instagram.com/visionx.india?knvt=MWdtZXE5YmJiYXBjMg==" target="_blank" rel="noopener noreferrer" aria-label="Vision X on Instagram"
+           class="w-9 h-9 rounded-full border border-ivory/20 bg-[#0F172A]/40 backdrop-blur-sm flex items-center justify-center hover:border-golden hover:text-champagne transition">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4zm9.75 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg>
+        </a>
+      </div>
+
+      <div class="flex items-center gap-3 px-4 py-2 rounded-full border border-ivory/15 bg-[#0F172A]/45 backdrop-blur-sm">
+        <span>Developed by <a href="https://www.instagram.com/rohith_0751?fqnt=MWZhdTVsbHI0MmM3cA==" target="_blank" rel="noopener noreferrer" aria-label="Rohith Gudipudi on Instagram" class="text-champagne font-medium hover:underline">Rohith Gudipudi</a></span>
+        <span class="text-ivory/30">|</span>
+        <span>Sponsored by <a href="https://www.instagram.com/visionx.india?knvt=MWdtZXE5YmJiYXBjMg==" target="_blank" rel="noopener noreferrer" aria-label="Vision X on Instagram" class="text-ivory font-medium hover:underline">Vision X</a></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. HORIZONTAL SCROLL-ANIMATED CATEGORIES SECTION ==================== -->
+  <section id="categories" class="relative bg-ivory py-20 lg:py-28 overflow-hidden border-b border-champagne/60">
+    <div class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-12 mb-12 lg:mb-16">
+      <div>
+        <span class="text-xs font-semibold uppercase tracking-[0.22em] text-golden">Disciplines</span>
+        <h2 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-semibold text-coffee mt-2 leading-tight">
+          Main Education Fields
+        </h2>
+        <div class="w-16 h-[2px] bg-golden mt-4 rounded-full"></div>
+      </div>
+    </div>
+
+    <div id="categoryScrollWrap" class="relative w-full overflow-x-auto custom-h-scroll cursor-grab active:cursor-grabbing select-none">
+      <div id="categoryTrack" class="flex gap-6 sm:gap-8 px-6 sm:px-10 lg:px-16 pb-8 will-change-transform w-max">
+
+        <!-- Card 1: Medical -->
+        <article class="group w-[300px] sm:w-[340px] lg:w-[370px] shrink-0 rounded-3xl bg-ivory-light border border-champagne/80 p-8 shadow-editorial hover:border-golden transition-all duration-300 hover:-translate-y-2 flex flex-col justify-between">
+          <div>
+            <div class="w-14 h-14 rounded-2xl bg-ivory border border-champagne flex items-center justify-center text-golden group-hover:bg-golden group-hover:text-ivory-light transition-colors duration-300 mb-6">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12h3l2-5 4 10 2-5h4" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 21c4.97 0 9-4.03 9-9s-4.03-9-9-9-9 4.03-9 9 4.03 9 9 9z" />
+              </svg>
+            </div>
+            <span class="text-[11px] font-semibold uppercase tracking-widest text-golden">01 / Field</span>
+            <h3 class="font-serif text-3xl font-semibold text-coffee mt-1">Medical</h3>
+            <p class="text-sm text-charcoal/75 mt-3 leading-relaxed">
+              Human anatomy, modern diagnostics, cellular pathology, and clinical systems explained through precision visual layers.
+            </p>
+          </div>
+          <div class="mt-8 pt-5 border-t border-champagne/50 flex items-center justify-between text-xs font-semibold text-coffee group-hover:text-golden transition">
+            <span>Anatomy &bull; Diagnostics &bull; Clinical</span>
+            <span>&rarr;</span>
+          </div>
+        </article>
+
+        <!-- Card 2: Electrical -->
+        <article class="group w-[300px] sm:w-[340px] lg:w-[370px] shrink-0 rounded-3xl bg-ivory-light border border-champagne/80 p-8 shadow-editorial hover:border-golden transition-all duration-300 hover:-translate-y-2 flex flex-col justify-between">
+          <div>
+            <div class="w-14 h-14 rounded-2xl bg-ivory border border-champagne flex items-center justify-center text-golden group-hover:bg-golden group-hover:text-ivory-light transition-colors duration-300 mb-6">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+              </svg>
+            </div>
+            <span class="text-[11px] font-semibold uppercase tracking-widest text-golden">02 / Field</span>
+            <h3 class="font-serif text-3xl font-semibold text-coffee mt-1">Electrical</h3>
+            <p class="text-sm text-charcoal/75 mt-3 leading-relaxed">
+              Master circuit theory, power transmission, control engineering, renewable integration, and intelligent smart grids.
+            </p>
+          </div>
+          <div class="mt-8 pt-5 border-t border-champagne/50 flex items-center justify-between text-xs font-semibold text-coffee group-hover:text-golden transition">
+            <span>Circuits &bull; Power &bull; Smart Grids</span>
+            <span>&rarr;</span>
+          </div>
+        </article>
+
+        <!-- Card 3: Mechanics -->
+        <article class="group w-[300px] sm:w-[340px] lg:w-[370px] shrink-0 rounded-3xl bg-ivory-light border border-champagne/80 p-8 shadow-editorial hover:border-golden transition-all duration-300 hover:-translate-y-2 flex flex-col justify-between">
+          <div>
+            <div class="w-14 h-14 rounded-2xl bg-ivory border border-champagne flex items-center justify-center text-golden group-hover:bg-golden group-hover:text-ivory-light transition-colors duration-300 mb-6">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+            </div>
+            <span class="text-[11px] font-semibold uppercase tracking-widest text-golden">03 / Field</span>
+            <h3 class="font-serif text-3xl font-semibold text-coffee mt-1">Mechanics</h3>
+            <p class="text-sm text-charcoal/75 mt-3 leading-relaxed">
+              Dive into gear trains, kinematics, thermodynamics, robotics actuation, and industrial machine dynamics.
+            </p>
+          </div>
+          <div class="mt-8 pt-5 border-t border-champagne/50 flex items-center justify-between text-xs font-semibold text-coffee group-hover:text-golden transition">
+            <span>Gears &bull; Thermodynamics &bull; Robotics</span>
+            <span>&rarr;</span>
+          </div>
+        </article>
+
+        <!-- Card 4: Automobiles -->
+        <article class="group w-[300px] sm:w-[340px] lg:w-[370px] shrink-0 rounded-3xl bg-ivory-light border border-champagne/80 p-8 shadow-editorial hover:border-golden transition-all duration-300 hover:-translate-y-2 flex flex-col justify-between">
+          <div>
+            <div class="w-14 h-14 rounded-2xl bg-ivory border border-champagne flex items-center justify-center text-golden group-hover:bg-golden group-hover:text-ivory-light transition-colors duration-300 mb-6">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 17h14M5 17a2 2 0 11-4 0 2 2 0 014 0zm14 0a2 2 0 104 0 2 2 0 00-4 0zM3 13l2-5h14l2 5M6 13h12" />
+              </svg>
+            </div>
+            <span class="text-[11px] font-semibold uppercase tracking-widest text-golden">04 / Field</span>
+            <h3 class="font-serif text-3xl font-semibold text-coffee mt-1">Automobiles</h3>
+            <p class="text-sm text-charcoal/75 mt-3 leading-relaxed">
+              From manual transmissions and combustion engines to modern EV powertrains, chassis dynamics, and vehicle diagnostics.
+            </p>
+          </div>
+          <div class="mt-8 pt-5 border-t border-champagne/50 flex items-center justify-between text-xs font-semibold text-coffee group-hover:text-golden transition">
+            <span>EV Powertrains &bull; Engines &bull; Chassis</span>
+            <span>&rarr;</span>
+          </div>
+        </article>
+
+        <!-- Card 5: Micro Parts / CPUs -->
+        <article class="group w-[300px] sm:w-[340px] lg:w-[370px] shrink-0 rounded-3xl bg-ivory-light border border-champagne/80 p-8 shadow-editorial hover:border-golden transition-all duration-300 hover:-translate-y-2 flex flex-col justify-between">
+          <div>
+            <div class="w-14 h-14 rounded-2xl bg-ivory border border-champagne flex items-center justify-center text-golden group-hover:bg-golden group-hover:text-ivory-light transition-colors duration-300 mb-6">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                <rect x="7" y="7" width="10" height="10" rx="2" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 1v3m6-3v3M9 20v3m6-3v3M20 9h3m-3 6h3M1 9h3m-3 6h3" />
+              </svg>
+            </div>
+            <span class="text-[11px] font-semibold uppercase tracking-widest text-golden">05 / Field</span>
+            <h3 class="font-serif text-3xl font-semibold text-coffee mt-1">Micro Parts / CPUs</h3>
+            <p class="text-sm text-charcoal/75 mt-3 leading-relaxed">
+              Understand silicon fabrication, transistor logic, microarchitecture pipelines, and precision embedded systems.
+            </p>
+          </div>
+          <div class="mt-8 pt-5 border-t border-champagne/50 flex items-center justify-between text-xs font-semibold text-coffee group-hover:text-golden transition">
+            <span>Semiconductors &bull; Silicon &bull; Logic</span>
+            <span>&rarr;</span>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== STUDIO VIEW ==================== -->
+  <main id="categoryStudio" class="hidden flex-1 pt-24">
+    <section class="max-w-6xl mx-auto px-5 sm:px-8 lg:px-10 pt-6 sm:pt-10 pb-8 text-center">
+      <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-champagne bg-ivory-light text-golden text-[11px] font-semibold uppercase tracking-[0.2em] shadow-sm">
+        <span class="w-1.5 h-1.5 rounded-full bg-golden"></span>
+        Selected Domain
+      </span>
+
+      <h1 id="activeCategoryTitle" class="font-serif text-4xl sm:text-5xl lg:text-6xl font-semibold text-coffee mt-4 tracking-tight">
+        Medical
+      </h1>
+
+      <p id="activeCategorySubtitle" class="text-sm sm:text-base text-charcoal/75 mt-2 max-w-xl mx-auto">
+        Upload a clear diagram, scan, or sample image from this domain to generate structured learning insights.
+      </p>
+
+      <div id="categoryPills" class="mt-7 flex flex-wrap items-center justify-center gap-2.5"></div>
+    </section>
+
+    <section class="max-w-6xl mx-auto px-5 sm:px-8 lg:px-10 pb-20">
+      <div class="w-full rounded-[2rem] bg-ivory-light border border-champagne/90 shadow-editorial overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+
+        <!-- LEFT SIDE -->
+        <div class="lg:col-span-6 relative flex flex-col items-center justify-center p-8 sm:p-10 lg:p-12 bg-gradient-to-br from-[#F5F1EB] via-[#EFE7DA] to-[#E6D9C4] border-b lg:border-b-0 lg:border-r border-champagne/70">
+          <div class="pointer-events-none absolute top-6 left-6 w-24 h-24 rounded-full border border-golden/15"></div>
+          <div class="pointer-events-none absolute bottom-6 right-6 w-32 h-32 rounded-full border border-champagne/50"></div>
+
+          <div id="illustrationContainer" class="relative z-10 w-full max-w-sm float-soft">
+            <svg viewBox="0 0 420 340" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto drop-shadow-sm">
+              <path d="M84 196 C46 164, 58 84, 134 64 C180 52, 224 30, 274 56 C334 88, 376 146, 354 206 C332 268, 250 286, 178 278 C126 272, 114 222, 84 196 Z"
+                    fill="#D9BD98" fill-opacity="0.35" />
+              <path d="M90 124 C108 58, 200 22, 272 52" stroke="#B78A52" stroke-width="1.8" stroke-dasharray="5 6" stroke-linecap="round" opacity="0.65" />
+              <path d="M126 168 H292 C318 168, 336 148, 332 124 C328 102, 308 88, 286 90 C276 62, 248 44, 218 48 C186 52, 162 76, 158 106 C132 104, 108 122, 106 144 C104 158, 114 168, 126 168 Z"
+                    fill="#FAF8F5" stroke="#B78A52" stroke-width="2.5" />
+              <rect x="64" y="198" width="58" height="72" rx="8" fill="#5B4636" opacity="0.9" />
+              <rect x="74" y="190" width="26" height="12" rx="4" fill="#5B4636" opacity="0.9" />
+              <rect x="78" y="206" width="58" height="64" rx="8" fill="#B78A52" />
+              <path d="M116 286 C94 268, 86 244, 96 226 C114 238, 124 260, 116 286 Z" fill="#B78A52" opacity="0.7" />
+              <path d="M122 288 C134 268, 134 246, 124 232 C114 248, 112 270, 122 288 Z" fill="#5B4636" opacity="0.75" />
+              <path d="M320 264 C338 248, 344 226, 336 212 C320 224, 314 244, 320 264 Z" fill="#B78A52" opacity="0.6" />
+              <rect x="116" y="176" width="166" height="110" rx="14" fill="#F5F1EB" stroke="#5B4636" stroke-width="3" />
+              <rect x="128" y="188" width="142" height="86" rx="8" fill="#D9BD98" fill-opacity="0.35" />
+              <circle cx="232" cy="212" r="14" fill="#B78A52" fill-opacity="0.8" />
+              <path d="M132 268 L174 222 L206 254 L228 234 L264 268 Z" fill="#5B4636" fill-opacity="0.85" />
+              <path d="M210 202 L210 116" stroke="#B78A52" stroke-width="5" stroke-dasharray="7 6" stroke-linecap="round" />
+              <path d="M180 132 L210 96 L240 132 L222 132 L222 154 L198 154 L198 132 Z"
+                    fill="#B78A52" stroke="#5B4636" stroke-width="2.5" stroke-linejoin="round" />
+              <path d="M130 138 L156 146 V168 C156 184, 144 196, 130 202 C116 196, 104 184, 104 168 V146 L130 138 Z"
+                    fill="#5B4636" stroke="#FAF8F5" stroke-width="3" />
+              <polygon points="130,154 134,163 144,164 136,170 138,180 130,175 122,180 124,170 116,164 126,163"
+                       fill="#D9BD98" />
+              <rect x="242" y="256" width="92" height="44" rx="10" fill="#5B4636" />
+              <rect x="248" y="262" width="80" height="32" rx="6" fill="#B78A52" fill-opacity="0.9" />
+              <circle cx="288" cy="278" r="7" fill="#FAF8F5" />
+              <path d="M230 302 H346 C348 302, 348 308, 342 308 H234 C228 308, 228 302, 230 302 Z" fill="#292723" />
+            </svg>
+          </div>
+
+          <div id="livePreviewBox" class="hidden relative z-10 w-full max-w-sm">
+            <div class="rounded-2xl overflow-hidden border-2 border-golden bg-ivory-light shadow-editorial">
+              <img id="livePreviewImg" src="" alt="Uploaded sample preview" class="w-full h-56 sm:h-64 object-contain bg-ivory p-2" />
+              <div class="px-4 py-3 bg-ivory border-t border-champagne/70 flex items-center justify-between gap-3">
+                <div class="min-w-0">
+                  <p id="liveFileName" class="text-xs font-semibold text-coffee truncate">sample-image.png</p>
+                  <p id="liveFileSize" class="text-[11px] text-charcoal/60">0 KB</p>
+                </div>
+                <button type="button" onclick="resetUpload()"
+                        class="text-xs font-semibold text-[#8C3B2B] hover:underline shrink-0">
+                  Remove
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="relative z-10 mt-6 flex items-center gap-2 px-4 py-1.5 rounded-full bg-ivory-light/90 border border-champagne/80 text-xs font-medium text-coffee">
+            <span id="statusDot" class="w-2 h-2 rounded-full bg-champagne"></span>
+            <span id="statusText">Waiting for sample image</span>
+          </div>
+        </div>
+
+        <!-- RIGHT SIDE -->
+        <div class="lg:col-span-6 p-6 sm:p-10 lg:p-12 flex flex-col justify-between">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-5 mb-6 border-b border-champagne/60">
+            <div class="text-[11px] sm:text-xs text-charcoal/75">
+              Web developed by
+              <a href="https://www.instagram.com/rohith_0751?fqnt=MWZhdTVsbHI0MmM3cA==" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-semibold text-coffee transition hover:text-golden" aria-label="Rohith Gudipudi on Instagram">
+                <strong>Rohith Gudipudi</strong>
+                <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4zm9.75 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg>
+              </a>
+              <span class="mx-1.5 text-champagne">&bull;</span>
+              <a href="tel:9705425084" class="hover:text-golden font-medium transition">+91 9705425084</a>
+            </div>
+            <a href="https://www.instagram.com/visionx.india?knvt=MWdtZXE5YmJiYXBjMg==" target="_blank" rel="noopener noreferrer" aria-label="Vision X on Instagram"
+               class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-ivory border border-champagne/80 text-[11px] font-semibold text-coffee transition hover:border-golden hover:text-golden">
+              <svg viewBox="0 0 100 100" fill="none" class="w-3.5 h-3.5">
+                <path d="M26 22 C30 48, 42 70, 74 78" stroke="#DC2626" stroke-width="8" stroke-linecap="round" />
+                <path d="M72 20 C52 32, 34 52, 24 80" stroke="#B91C1C" stroke-width="7" stroke-linecap="round" />
+              </svg>
+              <span>Sponsored by <strong class="text-golden">Vision X</strong></span>
+              <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4zm9.75 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg>
+            </a>
+          </div>
+
+          <div id="alertBox" class="hidden mb-4 rounded-xl border px-4 py-3 text-xs sm:text-sm font-medium flex items-center gap-2.5" role="alert">
+            <span id="alertText" class="flex-1"></span>
+            <button type="button" onclick="hideAlert()" class="text-current opacity-60 hover:opacity-100 text-lg leading-none">&times;</button>
+          </div>
+
+          <div>
+            <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-coffee tracking-wide">
+              UPLOAD SAMPLE IMAGE
+            </h2>
+            <p class="text-sm text-charcoal/75 mt-2.5 leading-relaxed">
+              Upload a clear diagram, technical photo, or sample reference image from the selected education field. Our studio prepares structured bilingual notes and visual insights tailored to your domain.
+            </p>
+          </div>
+
+          <div class="mt-7 space-y-5">
+            <input id="fileInput" type="file" accept="image/png,image/jpeg,image/webp" class="hidden" />
+
+            <div>
+              <div class="flex items-center justify-between text-xs font-semibold text-coffee mb-1.5">
+                <span>Image Preparation</span>
+                <span id="progressPercent" class="text-golden">0%</span>
+              </div>
+              <div class="w-full h-3.5 rounded-full bg-ivory border border-champagne/80 overflow-hidden p-0.5">
+                <div id="progressBar" class="h-full w-0 rounded-full bg-gradient-to-r from-golden to-champagne transition-all duration-200 ease-out"></div>
+              </div>
+            </div>
+
+            <div id="dropzone"
+                 class="flex items-center justify-between rounded-full border border-champagne bg-ivory/70 hover:border-golden transition cursor-pointer overflow-hidden shadow-inner">
+              <div id="dropzoneLabel" class="px-5 py-3 text-xs sm:text-sm text-charcoal/65 truncate flex-1">
+                Drag &amp; drop an image here, or click to browse...
+              </div>
+              <button type="button" id="browseBtn"
+                      class="shrink-0 m-1 px-4 py-2.5 rounded-full bg-coffee hover:bg-charcoal text-ivory-light flex items-center gap-2 text-xs font-semibold transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+                <span class="hidden sm:inline">Browse</span>
+              </button>
+            </div>
+
+            <label class="flex items-start gap-3 p-3.5 rounded-2xl bg-ivory/70 border border-champagne/70 cursor-pointer hover:border-golden transition">
+              <input id="consentCheckbox" type="checkbox"
+                     class="custom-check mt-0.5 w-4 h-4 rounded border-champagne cursor-pointer shrink-0" />
+              <span class="text-xs text-charcoal/80 leading-relaxed">
+                I confirm this sample image is clear and relevant, and understand it will be sent to Google Gemini for AI analysis and diagram generation. I also agree to
+                <a href="#legal" onclick="showHome(event, 'legal')" class="font-semibold text-golden underline underline-offset-2 hover:text-coffee">VIDYAKALPA terms</a>.
+              </span>
+            </label>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-2">
+              <button id="generateBtn" type="button"
+                      class="w-full py-3.5 px-6 rounded-full bg-golden hover:bg-golden-dark text-ivory-light font-semibold text-sm tracking-wider uppercase shadow-gold-glow transition transform active:scale-[0.98] flex items-center justify-center gap-2">
+                <svg id="generateSpinner" class="hidden w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24">
+                  <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                  <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
+                </svg>
+                <span id="generateBtnText">Generate</span>
+              </button>
+
+              <button id="previewBtn" type="button"
+                      class="w-full py-3.5 px-6 rounded-full border-2 border-coffee/80 text-coffee hover:bg-coffee hover:text-ivory-light font-semibold text-sm tracking-wider uppercase transition transform active:scale-[0.98] flex items-center justify-center gap-2">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                </svg>
+                <span>Preview</span>
+              </button>
+            </div>
+          </div>
+
+          <p class="mt-6 text-[11px] text-charcoal/55 text-center sm:text-left">
+            Supported formats: PNG, JPG, JPEG, WEBP &bull; Recommended resolution: 800&times;600 or higher.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== GENERATED RESULT PAGE ==================== -->
+  <main id="resultView" class="hidden min-h-[calc(100vh-80px)] flex-1 bg-ivory pt-20">
+    <section class="mx-auto max-w-7xl px-5 py-10 sm:px-8 sm:py-14 lg:px-12">
+      <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-[0.22em] text-golden">Generation Complete</span>
+          <h1 id="resultCategoryTitle" class="mt-2 font-serif text-4xl font-semibold text-coffee sm:text-5xl">Medical Insights</h1>
+          <p id="resultFileName" class="mt-2 text-sm text-charcoal/65"></p>
+        </div>
+        <button type="button" onclick="showCategoryStudio()"
+                class="rounded-full border-2 border-coffee/80 px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-coffee transition hover:bg-coffee hover:text-ivory-light">
+          &larr; Back to Upload
+        </button>
+      </div>
+
+      <div class="grid overflow-hidden rounded-[2rem] border border-champagne/90 bg-ivory-light shadow-editorial lg:grid-cols-12">
+        <div class="border-b border-champagne/70 p-5 sm:p-8 lg:col-span-7 lg:border-b-0 lg:border-r">
+          <div class="flex items-center justify-between gap-3">
+            <div>
+              <span class="text-[11px] font-semibold uppercase tracking-widest text-golden">Visual Output</span>
+              <h2 id="resultDiagramHeading" class="mt-1 font-serif text-2xl font-semibold text-coffee">AI-Generated Study Diagram</h2>
+            </div>
+            <span id="resultOutputBadge" class="rounded-full border border-champagne bg-ivory px-3 py-1 text-[11px] font-semibold text-coffee">READY</span>
+          </div>
+          <div class="mt-5 flex min-h-[320px] items-center justify-center rounded-2xl border border-champagne bg-ivory p-3 sm:min-h-[430px]">
+            <img id="resultGeneratedImg" src="" alt="AI-generated educational diagram"
+                 class="max-h-[520px] max-w-full rounded-xl object-contain" />
+          </div>
+          <div id="resultOriginalWrap" class="mt-6">
+            <span class="text-[11px] font-semibold uppercase tracking-widest text-golden">Original Reference Upload</span>
+            <div class="mt-3 flex min-h-[200px] items-center justify-center rounded-2xl border border-champagne bg-ivory p-3">
+              <img id="resultPreviewImg" src="" alt="Uploaded reference image"
+                   class="max-h-[300px] max-w-full rounded-xl object-contain" />
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-col p-5 sm:p-8 lg:col-span-5">
+          <span class="text-[11px] font-semibold uppercase tracking-widest text-golden">Image Understanding</span>
+          <h2 id="resultTopicHeading" class="mt-1 font-serif text-3xl font-semibold text-coffee">What the AI Found</h2>
+          <p id="resultSummaryText" class="mt-4 text-sm leading-relaxed text-charcoal/80"></p>
+          <p id="resultSummaryTe" class="mt-2.5 text-sm leading-relaxed text-coffee/85"></p>
+
+          <div class="mt-5 rounded-2xl border border-champagne/70 bg-ivory p-4">
+            <h3 class="text-xs font-semibold uppercase tracking-wider text-golden">Identified Parts &amp; Explanations</h3>
+            <ul id="resultBulletList" class="mt-3 space-y-2.5 text-sm text-coffee"></ul>
+          </div>
+
+          <div id="resultTakeawaysBox" class="hidden mt-4 rounded-2xl border border-champagne/70 bg-ivory p-4">
+            <h3 class="text-xs font-semibold uppercase tracking-wider text-golden">Key Exam Takeaways</h3>
+            <ul id="resultTakeawaysList" class="mt-2.5 space-y-1.5 text-xs text-charcoal/85"></ul>
+          </div>
+
+          <div class="mt-5 grid gap-4 rounded-2xl border border-champagne/70 bg-ivory p-4 sm:grid-cols-[150px_1fr]">
+            <div class="mx-auto sm:mx-0">
+              <div id="resultQrCode" class="flex h-[150px] w-[150px] items-center justify-center rounded-xl bg-white p-2"></div>
+            </div>
+            <div class="min-w-0">
+              <h3 class="text-xs font-semibold uppercase tracking-wider text-golden">Share This Project</h3>
+              <p class="mt-2 text-xs leading-relaxed text-charcoal/65">Scan the QR code or copy the direct shareable link.</p>
+              <div id="resultShareLink" class="mt-3 truncate rounded-lg border border-champagne bg-ivory-light px-3 py-2 text-[11px] text-coffee"></div>
+              <button type="button" onclick="copyResultLink()"
+                      class="mt-3 w-full rounded-full bg-coffee px-4 py-2.5 text-xs font-semibold text-ivory-light transition hover:bg-charcoal">
+                Copy Project Link
+              </button>
+              <span id="copyStatus" class="mt-2 block min-h-4 text-center text-[11px] font-semibold text-golden"></span>
+            </div>
+          </div>
+
+          <div class="mt-auto pt-8 text-center">
+            <h3 class="font-serif text-2xl font-semibold text-coffee">Thank You for Learning with Us</h3>
+            <p class="mt-2 text-sm leading-relaxed text-charcoal/70">
+              We hope these insights support your learning journey. Thank you for choosing VIDYAKALPA.
+            </p>
+            <button type="button" onclick="showHome()"
+                    class="mt-5 rounded-full bg-golden px-6 py-3 text-xs font-semibold uppercase tracking-wider text-ivory-light shadow-gold-glow transition hover:bg-golden-dark">
+              Visit VIDYAKALPA Home
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="previewModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slateDeep/75 backdrop-blur-sm">
+    <div class="w-full max-w-3xl rounded-3xl bg-ivory-light border border-champagne shadow-editorial overflow-hidden modal-reveal max-h-[90vh] flex flex-col">
+      <div class="px-6 py-4 bg-ivory border-b border-champagne/70 flex items-center justify-between gap-4">
+        <div>
+          <span class="text-[11px] font-semibold uppercase tracking-widest text-golden">Structured Visual Preview</span>
+          <h3 id="modalCategoryHeading" class="font-serif text-2xl font-semibold text-coffee">Medical - Preview</h3>
+        </div>
+        <button type="button" onclick="closePreviewModal()" aria-label="Close preview"
+                class="p-2 rounded-xl border border-champagne text-coffee hover:bg-ivory-light transition text-xl leading-none">&times;</button>
+      </div>
+      <div class="p-6 overflow-y-auto grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+        <div class="rounded-2xl border border-champagne bg-ivory p-2">
+          <img id="modalPreviewImg" src="" alt="Preview diagram" class="w-full h-56 sm:h-64 object-contain rounded-xl" />
+          <p id="modalFileMeta" class="mt-2 text-center text-[11px] text-charcoal/65 truncate"></p>
+        </div>
+        <div class="space-y-4">
+          <div class="p-4 rounded-2xl bg-ivory border border-champagne/70">
+            <h4 class="text-xs font-semibold uppercase tracking-wider text-golden mb-1">Domain Summary</h4>
+            <p id="modalSummaryText" class="text-sm text-charcoal/85 leading-relaxed"></p>
+          </div>
+          <div class="p-4 rounded-2xl bg-ivory border border-champagne/70">
+            <h4 class="text-xs font-semibold uppercase tracking-wider text-golden mb-2">Key Study Focus Areas</h4>
+            <ul id="modalBulletList" class="space-y-1.5 text-sm text-coffee"></ul>
+          </div>
+        </div>
+      </div>
+      <div class="px-6 py-4 bg-ivory border-t border-champagne/70 flex justify-end">
+        <button type="button" onclick="closePreviewModal()"
+                class="px-6 py-2.5 rounded-full bg-golden hover:bg-golden-dark text-ivory-light text-xs font-semibold uppercase tracking-wider transition">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 4. DARK LEGAL, TERMS & CONDITIONS + PRIVACY POLICY (#0F172A) ==================== -->
+  <section id="legal" class="bg-slateDeep text-slate-200 pt-20 pb-16 px-6 sm:px-10 lg:px-12 border-t border-champagne/25">
+    <div class="max-w-6xl mx-auto">
+
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-[0.22em] text-champagne">Legal & Compliance</span>
+          <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-ivory mt-2">
+            Terms & Privacy Policy
+          </h2>
+        </div>
+
+        <div class="inline-flex p-1 rounded-xl bg-slate-800/80 border border-slate-700 self-start">
+          <button id="btnTerms" type="button" onclick="switchLegalTab('terms')"
+                  class="px-5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-golden text-ivory-light transition">
+            Terms & Conditions
+          </button>
+          <button id="btnPrivacy" type="button" onclick="switchLegalTab('privacy')"
+                  class="px-5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:text-ivory transition">
+            Privacy Policy
+          </button>
+        </div>
+      </div>
+
+      <div id="termsPanel" class="grid grid-cols-1 md:grid-cols-2 gap-6 bg-slate-900/70 border border-slate-800 rounded-3xl p-6 sm:p-10">
+        <div>
+          <h3 class="font-serif text-2xl text-champagne mb-2">1. Acceptance of Terms</h3>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            By accessing or registering on VIDYAKALPA, you agree to be bound by these Terms & Conditions and all applicable educational usage policies. If you do not agree, please discontinue use of the platform.
+          </p>
+        </div>
+        <div>
+          <h3 class="font-serif text-2xl text-champagne mb-2">2. Account Security & Responsibility</h3>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Users are responsible for maintaining the confidentiality of their login credentials and captcha verification integrity. Any unauthorized account activity must be reported immediately via our Help Desk.
+          </p>
+        </div>
+        <div>
+          <h3 class="font-serif text-2xl text-champagne mb-2">3. Educational Content Usage</h3>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            All diagrams, mechanical visualizers, Medical, Electrical, Automobile, and CPU microarchitecture materials are provided strictly for personal, non-commercial educational learning. Redistribution without written consent is prohibited.
+          </p>
+        </div>
+        <div>
+          <h3 class="font-serif text-2xl text-champagne mb-2">4. Platform Updates & Conduct</h3>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            We reserve the right to update modules, refine features, and enforce respectful platform usage. Accounts attempting to scrape, bypass verification, or disrupt learning services may be suspended.
+          </p>
+        </div>
+      </div>
+
+      <div id="privacyPanel" class="hidden grid grid-cols-1 md:grid-cols-2 gap-6 bg-slate-900/70 border border-slate-800 rounded-3xl p-6 sm:p-10">
+        <div>
+          <h3 class="font-serif text-2xl text-champagne mb-2">1. Data We Collect</h3>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            During registration, Supabase stores your Full Name, Email Address, and authentication credentials. We do not sell or rent your personal information.
+          </p>
+        </div>
+        <div>
+          <h3 class="font-serif text-2xl text-champagne mb-2">2. How Information Is Used</h3>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Uploaded images are sent through a Supabase Edge Function to Google Gemini for part analysis and study-diagram generation, and generated study renders can be saved for shareable study links.
+          </p>
+        </div>
+        <div>
+          <h3 class="font-serif text-2xl text-champagne mb-2">3. Local Storage & Cookies</h3>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Browser storage is used for Supabase authentication and session preferences. Uploaded images remain in the current page session and are sent for AI processing only when you choose Generate.
+          </p>
+        </div>
+        <div>
+          <h3 class="font-serif text-2xl text-champagne mb-2">4. Your Privacy Rights</h3>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            You may request correction or deletion of your registered account data at any time by contacting our developer support desk directly using the phone number listed below.
+          </p>
+        </div>
+      </div>
+
+      <footer class="mt-16 pt-12 border-t border-slate-800/90 grid grid-cols-1 md:grid-cols-12 gap-10 items-start">
+        <div class="md:col-span-4">
+          <span class="text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-400">Official Sponsor</span>
+          <div class="mt-4 flex items-center gap-4">
+            <div class="w-14 h-14 rounded-2xl bg-slate-900 border border-slate-700/80 flex items-center justify-center shadow-lg">
+              <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-9 h-9">
+                <path d="M26 22 C30 48, 42 70, 74 78" stroke="#EF4444" stroke-width="6.5" stroke-linecap="round" />
+                <path d="M72 20 C52 32, 34 52, 24 80" stroke="#DC2626" stroke-width="5.5" stroke-linecap="round" />
+                <path d="M22 28 C28 52, 44 74, 78 74" stroke="#F87171" stroke-width="2" stroke-linecap="round" opacity="0.85" />
+              </svg>
+            </div>
+            <div>
+              <a href="https://www.instagram.com/visionx.india?knvt=MWdtZXE5YmJiYXBjMg==" target="_blank" rel="noopener noreferrer" aria-label="Vision X on Instagram"
+                 class="inline-flex items-center gap-2 font-serif text-2xl font-semibold tracking-wide text-ivory transition hover:text-champagne">
+                Vision X
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4zm9.75 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg>
+              </a>
+              <p class="text-xs text-slate-400">Innovation & Education Partner</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="md:col-span-4">
+          <span class="text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-400">Quick Links</span>
+          <ul class="mt-4 grid grid-cols-2 gap-y-2.5 gap-x-4 text-sm text-slate-300">
+            <li><a href="#legal" onclick="switchLegalTab('privacy')" class="hover:text-champagne transition">Privacy Policy</a></li>
+            <li><a href="#legal" onclick="switchLegalTab('terms')" class="hover:text-champagne transition">Terms & Conditions</a></li>
+            <li><a href="#legal" class="hover:text-champagne transition">About the Author</a></li>
+            <li><a href="#legal" class="hover:text-champagne transition">Sponsors</a></li>
+            <li><button type="button" onclick="openHelpModal()" class="hover:text-champagne transition text-left">Contact / Help Desk</button></li>
+            <li><a href="#auth" class="hover:text-champagne transition">Login / Register</a></li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-4 md:text-right">
+          <span class="text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-400">Developer Credits</span>
+          <p class="mt-4 text-sm text-slate-300">
+            Web developed by
+            <a href="https://www.instagram.com/rohith_0751?fqnt=MWZhdTVsbHI0MmM3cA==" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-semibold text-champagne transition hover:text-ivory" aria-label="Rohith Gudipudi on Instagram">
+              <strong>Rohith Gudipudi</strong>
+              <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4zm9.75 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg>
+            </a>
+          </p>
+          <div class="mt-4 flex items-center gap-3 md:justify-end">
+            <a href="https://github.com/rohith851" target="_blank" rel="noopener noreferrer" aria-label="Rohith Gudipudi on GitHub"
+               class="text-slate-400 transition hover:text-ivory">
+              <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.1c-3.1.68-3.76-1.32-3.76-1.32-.5-1.3-1.24-1.65-1.24-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 1.71 2.63 1.22 3.27.93.1-.73.39-1.22.71-1.5-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.22 1.16-3-.12-.29-.5-1.43.11-2.98 0 0 .95-.3 3.05 1.15a10.6 10.6 0 0 1 5.56 0c2.11-1.45 3.05-1.15 3.05-1.15.61 1.55.23 2.69.11 2.98.72.78 1.16 1.78 1.16 3 0 4.29-2.62 5.23-5.12 5.51.4.35.76 1.03.76 2.08v3.1c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9z"/></svg>
+            </a>
+            <a href="https://www.instagram.com/rohith_0751?fqnt=MWZhdTVsbHI0MmM3cA==" target="_blank" rel="noopener noreferrer" aria-label="Rohith Gudipudi on Instagram"
+               class="text-slate-400 transition hover:text-ivory">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4zm9.75 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg>
+            </a>
+            <a href="https://www.instagram.com/visionx.india?knvt=MWdtZXE5YmJiYXBjMg==" target="_blank" rel="noopener noreferrer" aria-label="Vision X on Instagram"
+               class="text-slate-400 transition hover:text-ivory">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4zm9.75 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg>
+            </a>
+          </div>
+          <p class="mt-2 text-sm text-slate-300">
+            Phone:
+            <a href="tel:9705425084" class="text-ivory font-semibold hover:text-champagne underline underline-offset-4 transition">
+              9705425084
+            </a>
+          </p>
+          <p class="mt-4 text-xs text-slate-500">
+            &copy; 2026 VIDYAKALPA.
+          </p>
+        </div>
+      </footer>
+    </div>
+  </section>
+
+  <!-- ==================== AUTH MODAL ==================== -->
+  <div id="auth" class="hidden fixed inset-0 z-[60] flex items-center justify-center overflow-y-auto bg-slateDeep/75 p-3 backdrop-blur-sm sm:p-6"
+       role="dialog" aria-modal="true" aria-labelledby="authTitle" aria-hidden="true">
+    <div id="authDialog" class="modal-reveal relative my-auto grid w-full max-w-4xl overflow-hidden rounded-3xl border border-champagne/80 bg-ivory-light shadow-editorial md:grid-cols-5">
+      <button type="button" onclick="closeAuthModal()" aria-label="Close login"
+              class="absolute right-3 top-3 z-20 rounded-xl border border-champagne/70 bg-ivory-light/90 px-3 py-1 text-xl leading-none text-coffee transition hover:bg-ivory">
+        &times;
+      </button>
+
+      <aside class="hidden flex-col items-center justify-center bg-gradient-to-br from-[#F5F1EB] via-[#F2ECE3] to-[#EBE1D2] p-8 text-center md:col-span-2 md:flex">
+        <div class="mb-5 w-32" aria-hidden="true">
+          <svg viewBox="0 0 300 240" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full">
+            <circle cx="114" cy="40" r="4.2" fill="#B78A52" />
+            <circle cx="150" cy="34" r="4.5" fill="#B78A52" />
+            <circle cx="186" cy="40" r="4.2" fill="#B78A52" />
+            <path d="M150 156 C122 126, 118 82, 150 52 C182 82, 178 126, 150 156 Z" stroke="#B78A52" stroke-width="2" />
+            <path d="M150 156 C112 142, 88 106, 98 68 C130 72, 150 108, 150 156 Z" stroke="#B78A52" stroke-width="2" />
+            <path d="M150 156 C188 142, 212 106, 202 68 C170 72, 150 108, 150 156 Z" stroke="#B78A52" stroke-width="2" />
+            <path d="M48 122 L48 168 C88 156, 128 166, 150 204 C172 166, 212 156, 252 168 L252 122" stroke="#B78A52" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            <line x1="150" y1="156" x2="150" y2="204" stroke="#B78A52" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </div>
+        <h2 class="font-serif text-3xl font-semibold tracking-wide text-coffee">VIDYAKALPA</h2>
+        <div class="my-3 h-px w-12 bg-golden"></div>
+        <p class="text-sm leading-relaxed text-charcoal/75">Where Knowledge Meets Imagination</p>
+      </aside>
+
+      <div class="p-5 pt-14 sm:p-8 sm:pt-14 md:col-span-3">
+        <div id="authToast" class="mb-4 hidden rounded-xl border px-4 py-3 text-sm font-medium" role="alert" aria-live="polite"></div>
+
+        <div class="relative mb-6 flex rounded-2xl border border-champagne/70 bg-ivory p-1.5" role="tablist" aria-label="Account access">
+          <div id="authTabIndicator" class="absolute bottom-1.5 left-1.5 top-1.5 w-[calc(50%-6px)] rounded-xl bg-golden shadow-sm transition-transform duration-300"></div>
+          <button id="authLoginTab" type="button" role="tab" aria-selected="true"
+                  class="relative z-10 w-1/2 rounded-xl py-2.5 text-sm font-semibold text-ivory-light transition-colors">
+            Login
+          </button>
+          <button id="authRegisterTab" type="button" role="tab" aria-selected="false"
+                  class="relative z-10 w-1/2 rounded-xl py-2.5 text-sm font-semibold text-coffee transition-colors">
+            Register
+          </button>
+        </div>
+
+        <form id="loginForm" class="space-y-4" novalidate>
+          <div>
+            <h2 id="authTitle" class="font-serif text-3xl font-semibold text-coffee">Welcome Back</h2>
+            <p class="mt-1 text-sm text-charcoal/70">Sign in to continue learning.</p>
+          </div>
+          <div>
+            <label for="loginName" class="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-coffee">Email Address</label>
+            <input id="loginName" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com"
+                   class="auth-input w-full rounded-xl border border-champagne bg-ivory/60 px-4 py-3 text-sm text-charcoal placeholder:text-charcoal/40" required />
+          </div>
+          <div>
+            <label for="loginPassword" class="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-coffee">Password</label>
+            <input id="loginPassword" type="password" autocomplete="current-password" placeholder="Enter your password"
+                   class="auth-input w-full rounded-xl border border-champagne bg-ivory/60 px-4 py-3 text-sm text-charcoal placeholder:text-charcoal/40" required />
+          </div>
+          <div>
+            <div class="mb-1.5 flex items-center justify-between">
+              <label for="loginCaptchaInput" class="block text-xs font-semibold uppercase tracking-wider text-coffee">Captcha Verification</label>
+              <span class="text-[11px] text-charcoal/55">Case-sensitive</span>
+            </div>
+            <div class="flex flex-col gap-3 sm:flex-row">
+              <div class="flex shrink-0 items-center gap-2">
+                <canvas id="loginCaptchaCanvas" width="150" height="46" class="rounded-xl border border-champagne bg-ivory" aria-label="Login captcha"></canvas>
+                <button type="button" onclick="generateAuthCaptcha('login')" title="Refresh captcha" aria-label="Refresh login captcha"
+                        class="rounded-xl border border-champagne bg-ivory p-3 text-coffee transition hover:bg-champagne/30">
+                  <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                  </svg>
+                </button>
+              </div>
+              <input id="loginCaptchaInput" type="text" maxlength="6" autocomplete="off" placeholder="Type code"
+                     class="auth-input min-w-0 flex-1 rounded-xl border border-champagne bg-ivory/60 px-4 py-3 text-sm tracking-widest text-charcoal placeholder:text-charcoal/40" required />
+            </div>
+          </div>
+          <button type="submit" class="w-full rounded-xl bg-golden px-6 py-3.5 text-sm font-semibold tracking-wide text-ivory-light shadow-gold-glow transition hover:bg-golden-dark">
+            Login
+          </button>
+          <p class="text-center text-xs text-charcoal/70">
+            New here?
+            <button type="button" onclick="switchAuthTab('register')" class="font-semibold text-golden underline underline-offset-2 hover:text-coffee">Create an account</button>
+          </p>
+        </form>
+
+        <form id="registerForm" class="hidden space-y-3.5" novalidate>
+          <div>
+            <h2 class="font-serif text-3xl font-semibold text-coffee">Create Account</h2>
+            <p class="mt-1 text-sm text-charcoal/70">Register with your details to begin.</p>
+          </div>
+          <div>
+            <label for="regName" class="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-coffee">Full Name</label>
+            <input id="regName" type="text" autocomplete="name" placeholder="Your full name"
+                   class="auth-input w-full rounded-xl border border-champagne bg-ivory/60 px-4 py-2.5 text-sm text-charcoal placeholder:text-charcoal/40" required />
+          </div>
+          <div>
+            <label for="regEmail" class="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-coffee">Email Address</label>
+            <input id="regEmail" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com"
+                   class="auth-input w-full rounded-xl border border-champagne bg-ivory/60 px-4 py-2.5 text-sm text-charcoal placeholder:text-charcoal/40" required />
+          </div>
+          <div>
+            <label for="regPassword" class="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-coffee">Create Password</label>
+            <input id="regPassword" type="password" autocomplete="new-password" placeholder="Minimum 6 characters"
+                   class="auth-input w-full rounded-xl border border-champagne bg-ivory/60 px-4 py-2.5 text-sm text-charcoal placeholder:text-charcoal/40" required />
+            <div class="mt-2 flex items-center gap-2">
+              <div class="h-1.5 flex-1 overflow-hidden rounded-full bg-champagne/40">
+                <div id="strengthBar" class="h-full w-0 rounded-full bg-golden transition-all duration-300"></div>
+              </div>
+              <span id="strengthText" class="min-w-[60px] text-right text-[11px] font-medium text-coffee/70"></span>
+            </div>
+          </div>
+          <div>
+            <div class="mb-1.5 flex items-center justify-between">
+              <label for="regCaptchaInput" class="block text-xs font-semibold uppercase tracking-wider text-coffee">Captcha Verification</label>
+              <span class="text-[11px] text-charcoal/55">Case-sensitive</span>
+            </div>
+            <div class="flex flex-col gap-3 sm:flex-row">
+              <div class="flex shrink-0 items-center gap-2">
+                <canvas id="regCaptchaCanvas" width="150" height="44" class="rounded-xl border border-champagne bg-ivory" aria-label="Registration captcha"></canvas>
+                <button type="button" onclick="generateAuthCaptcha('register')" title="Refresh captcha" aria-label="Refresh registration captcha"
+                        class="rounded-xl border border-champagne bg-ivory p-2.5 text-coffee transition hover:bg-champagne/30">
+                  <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                  </svg>
+                </button>
+              </div>
+              <input id="regCaptchaInput" type="text" maxlength="6" autocomplete="off" placeholder="Type code"
+                     class="auth-input min-w-0 flex-1 rounded-xl border border-champagne bg-ivory/60 px-4 py-2.5 text-sm tracking-widest text-charcoal placeholder:text-charcoal/40" required />
+            </div>
+          </div>
+          <button type="submit" class="w-full rounded-xl bg-golden px-6 py-3.5 text-sm font-semibold tracking-wide text-ivory-light shadow-gold-glow transition hover:bg-golden-dark">
+            Create Account
+          </button>
+          <p class="text-center text-xs text-charcoal/70">
+            Already have an account?
+            <button type="button" onclick="switchAuthTab('login')" class="font-semibold text-golden underline underline-offset-2 hover:text-coffee">Login here</button>
+          </p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 7. FLOATING HELP DESK BUTTON & MODAL ==================== -->
+  <button type="button" onclick="openHelpModal()"
+          class="fixed bottom-6 right-6 z-40 flex items-center gap-2.5 px-5 py-3.5 rounded-full bg-golden hover:bg-golden-dark text-ivory-light shadow-gold-glow text-sm font-semibold transition-all duration-300 hover:scale-105 active:scale-95">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+    </svg>
+    <span class="hidden sm:inline">Help Desk</span>
+  </button>
+
+  <div id="helpModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slateDeep/70 backdrop-blur-sm">
+    <div class="w-full max-w-lg rounded-3xl bg-ivory-light border border-champagne shadow-editorial p-6 sm:p-8 modal-reveal">
+      <div class="flex items-start justify-between gap-4 mb-5">
+        <div>
+          <span class="text-[11px] font-semibold uppercase tracking-widest text-golden">Support & Guidance</span>
+          <h3 class="font-serif text-3xl font-semibold text-coffee">Help Desk</h3>
+        </div>
+        <button type="button" onclick="closeHelpModal()" aria-label="Close Help Desk"
+                class="p-2 rounded-xl border border-champagne/70 text-coffee hover:bg-ivory transition text-xl leading-none">
+          &times;
+        </button>
+      </div>
+
+      <div class="space-y-2.5 mb-6 text-sm">
+        <div class="p-3.5 rounded-xl bg-ivory border border-champagne/60">
+          <p class="font-semibold text-coffee">How do I start learning?</p>
+          <p class="text-charcoal/75 text-xs mt-1">Click the "Try Now" button to create your account and access all 5 engineering & medical fields.</p>
+        </div>
+        <div class="p-3.5 rounded-xl bg-ivory border border-champagne/60">
+          <p class="font-semibold text-coffee">Need direct assistance?</p>
+          <p class="text-charcoal/75 text-xs mt-1">Call developer support at <a href="tel:9705425084" class="font-semibold text-golden underline">9705425084</a> or send a message below.</p>
+        </div>
+      </div>
+
+      <form id="helpForm" class="space-y-3">
+        <input type="text" required placeholder="Your Name"
+               class="w-full px-4 py-2.5 rounded-xl bg-ivory border border-champagne text-sm text-charcoal focus:outline-none focus:border-golden" />
+        <textarea rows="3" required placeholder="How can we help you?"
+                  class="w-full px-4 py-2.5 rounded-xl bg-ivory border border-champagne text-sm text-charcoal focus:outline-none focus:border-golden resize-none"></textarea>
+        <div id="helpFeedback" class="hidden text-xs font-medium text-coffee bg-champagne/25 border border-golden/40 rounded-lg px-3 py-2">
+          Thank you! Your message has been received by our Help Desk.
+        </div>
+        <button type="submit"
+                class="w-full py-3 rounded-xl bg-golden hover:bg-golden-dark text-ivory-light text-sm font-semibold transition">
+          Send Message
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT: INTERACTIONS & ANIMATIONS ==================== -->
+  <script>
+    const SUPABASE_URL = 'https://tvyzoetmguunagmgsmcm.supabase.co';
+    const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InR2eXpvZXRtZ3V1bmFnbWdzbWNtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg2MDYxNzgsImV4cCI6MjExNDE4MjE3OH0.-a1A8N9ghGCcpVbaW8llcpMX31aYyNOWv3im1WuAiX8';
+    const supabaseClient = window.supabase
+      ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+      : null;
+    let supabaseSession = null;
+
+    function updateAuthNavUI() {
+      const navLoginLink = document.getElementById('navLoginLink');
+      const navTryNowBtn = document.getElementById('navTryNowBtn');
+      const mobileLoginLink = document.getElementById('mobileLoginLink');
+      const mobileHeaderLoginLink = document.getElementById('mobileHeaderLoginLink');
+      const heroLoginBtn = document.getElementById('heroLoginBtn');
+      if (supabaseSession) {
+        if (navLoginLink) navLoginLink.textContent = 'Studio';
+        if (navTryNowBtn) navTryNowBtn.textContent = 'Open Studio';
+        if (mobileLoginLink) mobileLoginLink.textContent = 'Studio';
+        if (mobileHeaderLoginLink) mobileHeaderLoginLink.textContent = 'Studio';
+        if (heroLoginBtn) heroLoginBtn.textContent = 'Open Studio';
+      } else {
+        if (navLoginLink) navLoginLink.textContent = 'Login';
+        if (navTryNowBtn) navTryNowBtn.textContent = 'Register';
+        if (mobileLoginLink) mobileLoginLink.textContent = 'Login';
+        if (mobileHeaderLoginLink) mobileHeaderLoginLink.textContent = 'Login';
+        if (heroLoginBtn) heroLoginBtn.textContent = 'Login / Register';
+      }
+    }
+
+    if (supabaseClient) {
+      supabaseClient.auth.onAuthStateChange((_event, session) => {
+        supabaseSession = session;
+        updateAuthNavUI();
+      });
+    }
+
+    // 1. Navbar scroll state
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 40) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    }, { passive: true });
+
+    // 2. Mobile menu toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    function toggleMobileMenu(forceState) {
+      const show = typeof forceState === 'boolean' ? forceState : mobileMenu.classList.contains('hidden');
+      mobileMenu.classList.toggle('hidden', !show);
+    }
+    mobileMenuBtn.addEventListener('click', () => toggleMobileMenu());
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => toggleMobileMenu(false));
+    });
+
+    // 3. Hero Mouse Parallax & Scroll-driven Control
+    const heroSection = document.getElementById('hero');
+    const heroMediaWrap = document.getElementById('heroMediaWrap');
+    const heroContent = document.getElementById('heroContent');
+    let mouseX = 0;
+    let mouseY = 0;
+
+    function updateHeroTransforms() {
+      const scrollY = window.scrollY;
+      const heroH = heroSection.offsetHeight || window.innerHeight;
+      const progress = Math.min(scrollY / heroH, 1);
+
+      const moveX = mouseX * -18;
+      const moveY = mouseY * -14 + scrollY * 0.22;
+      const scale = 1.04 + progress * 0.08;
+      heroMediaWrap.style.transform = `translate3d(${moveX}px, ${moveY}px, 0) scale(${scale})`;
+
+      heroContent.style.transform = `translate3d(${mouseX * 8}px, ${scrollY * -0.15}px, 0)`;
+      heroContent.style.opacity = String(Math.max(1 - progress * 1.15, 0));
+    }
+
+    heroSection.addEventListener('mousemove', (e) => {
+      const rect = heroSection.getBoundingClientRect();
+      mouseX = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+      mouseY = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+      requestAnimationFrame(updateHeroTransforms);
+    });
+
+    heroSection.addEventListener('mouseleave', () => {
+      mouseX = 0;
+      mouseY = 0;
+      requestAnimationFrame(updateHeroTransforms);
+    });
+
+    // 4. Horizontal Scroll-Driven Animation + Drag-to-Scroll
+    const categoriesSection = document.getElementById('categories');
+    const categoryScrollWrap = document.getElementById('categoryScrollWrap');
+
+    let isManualInteracting = false;
+    let manualTimeout = null;
+    let isDragging = false;
+    let dragStartX = 0;
+    let dragScrollLeft = 0;
+
+    function getMaxCategoryScroll() {
+      return Math.max(categoryScrollWrap.scrollWidth - categoryScrollWrap.clientWidth, 0);
+    }
+
+    function pauseAutoGlideTemporarily() {
+      isManualInteracting = true;
+      clearTimeout(manualTimeout);
+      manualTimeout = setTimeout(() => {
+        isManualInteracting = false;
+      }, 1500);
+    }
+
+    function updateCategoryParallax() {
+      if (window.innerWidth < 1024 || isManualInteracting || isDragging) return;
+
+      const rect = categoriesSection.getBoundingClientRect();
+      const windowH = window.innerHeight;
+      const totalScrollable = rect.height + windowH;
+      const currentProgress = Math.min(Math.max((windowH - rect.top) / totalScrollable, 0), 1);
+
+      const maxScroll = getMaxCategoryScroll();
+      if (maxScroll > 0) {
+        categoryScrollWrap.scrollLeft = currentProgress * maxScroll;
+      }
+    }
+
+    categoryScrollWrap.addEventListener('pointerdown', pauseAutoGlideTemporarily);
+    categoryScrollWrap.addEventListener('wheel', pauseAutoGlideTemporarily, { passive: true });
+    categoryScrollWrap.addEventListener('touchstart', pauseAutoGlideTemporarily, { passive: true });
+
+    categoryScrollWrap.addEventListener('mousedown', (e) => {
+      isDragging = true;
+      pauseAutoGlideTemporarily();
+      dragStartX = e.pageX - categoryScrollWrap.offsetLeft;
+      dragScrollLeft = categoryScrollWrap.scrollLeft;
+    });
+    window.addEventListener('mouseup', () => {
+      isDragging = false;
+    });
+    categoryScrollWrap.addEventListener('mousemove', (e) => {
+      if (!isDragging) return;
+      e.preventDefault();
+      const x = e.pageX - categoryScrollWrap.offsetLeft;
+      const walk = (x - dragStartX) * 1.4;
+      categoryScrollWrap.scrollLeft = dragScrollLeft - walk;
+    });
+
+    window.addEventListener('scroll', () => {
+      requestAnimationFrame(() => {
+        updateHeroTransforms();
+        updateCategoryParallax();
+      });
+    }, { passive: true });
+
+    window.addEventListener('resize', () => {
+      requestAnimationFrame(() => {
+        updateCategoryParallax();
+      });
+    });
+
+    // 5. Legal Section Tab Switcher
+    function switchLegalTab(tab) {
+      const btnTerms = document.getElementById('btnTerms');
+      const btnPrivacy = document.getElementById('btnPrivacy');
+      const termsPanel = document.getElementById('termsPanel');
+      const privacyPanel = document.getElementById('privacyPanel');
+
+      if (tab === 'terms') {
+        termsPanel.classList.remove('hidden');
+        privacyPanel.classList.add('hidden');
+        btnTerms.className = 'px-5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-golden text-ivory-light transition';
+        btnPrivacy.className = 'px-5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:text-ivory transition';
+      } else {
+        privacyPanel.classList.remove('hidden');
+        termsPanel.classList.add('hidden');
+        btnPrivacy.className = 'px-5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-golden text-ivory-light transition';
+        btnTerms.className = 'px-5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:text-ivory transition';
+      }
+    }
+
+    // 6. Help Desk Modal Controls
+    const helpModal = document.getElementById('helpModal');
+    const helpForm = document.getElementById('helpForm');
+    const helpFeedback = document.getElementById('helpFeedback');
+
+    function openHelpModal() {
+      helpModal.classList.remove('hidden');
+      helpFeedback.classList.add('hidden');
+    }
+
+    function closeHelpModal() {
+      helpModal.classList.add('hidden');
+    }
+
+    helpModal.addEventListener('click', (e) => {
+      if (e.target === helpModal) closeHelpModal();
+    });
+
+    helpForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      helpFeedback.classList.remove('hidden');
+      helpForm.reset();
+    });
+
+    // Education Categories & Domain Metadata
+    const CATEGORIES = {
+      'Medical': {
+        subtitle: 'Upload anatomical sketches, medical scans, or clinical reference diagrams for structured visual insights.',
+        summary: 'Your uploaded Medical sample has been categorized for anatomical clarity, clinical terminology mapping, and layered study notes.',
+        bullets: [
+          'Key anatomical structures & labels',
+          'Clinical relevance & diagnostic context',
+          'Pathology & physiological flow notes'
+        ]
+      },
+      'Electrical': {
+        subtitle: 'Upload circuit diagrams, wiring schematics, or power system references to analyze and generate notes.',
+        summary: 'Your uploaded Electrical diagram is ready for node inspection, current-flow verification, and schematic breakdowns.',
+        bullets: [
+          'Component symbols & ratings overview',
+          'Voltage, current & circuit path notes',
+          'Safety & load-balancing checklist'
+        ]
+      },
+      'Mechanics': {
+        subtitle: 'Upload gear trains, machine drawings, or mechanical assembly images for visual learning notes.',
+        summary: 'Your uploaded Mechanics sample has been structured around kinematics, torque paths, and mechanical advantage principles.',
+        bullets: [
+          'Gear ratios & force transmission analysis',
+          'Material stress & bearing contact points',
+          'Maintenance & lubrication guidelines'
+        ]
+      },
+      'Automobiles': {
+        subtitle: 'Upload engine cutaways, EV powertrains, or chassis diagrams to explore structured automotive notes.',
+        summary: 'Your uploaded Automobile image is organized into propulsion systems, subsystem interactions, and diagnostic checkpoints.',
+        bullets: [
+          'Powertrain & transmission layout notes',
+          'Subsystem performance indicators',
+          'Diagnostic & tuning reference points'
+        ]
+      },
+      'Micro Parts / CPUs': {
+        subtitle: 'Upload silicon die shots, motherboard layouts, or CPU architecture diagrams for concise visual analysis.',
+        summary: 'Your uploaded Micro Parts / CPU sample is prepared for microarchitecture block mapping and signal pathway notes.',
+        bullets: [
+          'Core pipeline & cache hierarchy mapping',
+          'Pinout & bus communication overview',
+          'Thermal design & fabrication notes'
+        ]
+      }
+    };
+
+    const CATEGORY_NAMES = Object.keys(CATEGORIES);
+    let currentCategory = 'Medical';
+    let uploadedImageDataUrl = '';
+    let uploadedMimeType = 'image/png';
+    let uploadedFileInfo = { name: '', size: '' };
+    let generatedAnalysis = null;
+    let currentShareSlug = '';
+    let uploadComplete = false;
+
+    const categoryStudio = document.getElementById('categoryStudio');
+    const resultView = document.getElementById('resultView');
+    const homeHero = document.getElementById('hero');
+    const homeCategories = document.getElementById('categories');
+    const homeLegal = document.getElementById('legal');
+    let pendingCategory = null;
+
+    function base64ToBlob(base64, mimeType) {
+      const byteCharacters = atob(base64);
+      const byteArrays = [];
+      for (let offset = 0; offset < byteCharacters.length; offset += 512) {
+        const slice = byteCharacters.slice(offset, offset + 512);
+        const byteNumbers = new Array(slice.length);
+        for (let i = 0; i < slice.length; i++) {
+          byteNumbers[i] = slice.charCodeAt(i);
+        }
+        byteArrays.push(new Uint8Array(byteNumbers));
+      }
+      return new Blob(byteArrays, { type: mimeType });
+    }
+
+    function generateShareSlug() {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      let code = 'VK-';
+      for (let i = 0; i < 8; i++) {
+        code += chars[Math.floor(Math.random() * chars.length)];
+      }
+      return code;
+    }
+
+    function getCurrentShareUrl() {
+      const cleanUrl = window.location.href.split('#')[0].split('?')[0];
+      if (currentShareSlug) {
+        return `${cleanUrl}?share=${encodeURIComponent(currentShareSlug)}`;
+      }
+      return `${cleanUrl}?cat=${encodeURIComponent(currentCategory)}`;
+    }
+
+    async function openSharedOutputBySlug(slug) {
+      if (!supabaseClient || !slug) return false;
+      const { data: row, error } = await supabaseClient
+        .from('generations')
+        .select('category, topic_title, overview_en, overview_te, parts_json, takeaways_json, output_image_path, share_slug')
+        .eq('share_slug', slug)
+        .maybeSingle();
+
+      if (error || !row) return false;
+
+      currentCategory = CATEGORY_NAMES.includes(row.category) ? row.category : 'Medical';
+      currentShareSlug = row.share_slug || slug;
+      uploadedFileInfo = { name: row.topic_title || `${currentCategory} Study Diagram`, size: 'Shared Render' };
+      uploadedImageDataUrl = '';
+
+      let publicDiagramUrl = '';
+      if (row.output_image_path) {
+        const { data: pub } = supabaseClient.storage
+          .from('generated-renders')
+          .getPublicUrl(row.output_image_path);
+        publicDiagramUrl = pub?.publicUrl || '';
+      }
+
+      const parts = Array.isArray(row.parts_json) ? row.parts_json : [];
+      const takeaways = Array.isArray(row.takeaways_json) ? row.takeaways_json : [];
+
+      generatedAnalysis = {
+        topicTitle: row.topic_title || `${currentCategory} Insights`,
+        overviewEn: row.overview_en || '',
+        overviewTe: row.overview_te || '',
+        parts,
+        keyTakeaways: takeaways,
+        generatedImage: publicDiagramUrl,
+        originalImage: '',
+        isAiRender: Boolean(publicDiagramUrl)
+      };
+
+      showGeneratedResult(false);
+      return true;
+    }
+
+    async function initCategoryFromURL() {
+      const params = new URLSearchParams(window.location.search);
+      const shareParam = params.get('share');
+      if (shareParam) {
+        const loaded = await openSharedOutputBySlug(shareParam.trim());
+        if (loaded) return;
+      }
+
+      const paramCat = params.get('cat');
+      if (paramCat) {
+        const matched = CATEGORY_NAMES.find(
+          name => name.toLowerCase() === paramCat.trim().toLowerCase()
+        );
+        if (matched) {
+          currentCategory = matched;
+          if (isAuthenticated()) {
+            renderCategoryUI();
+            showCategoryStudio();
+          } else {
+            pendingCategory = matched;
+            showHome();
+            openAuthModal();
+          }
+          return;
+        }
+      }
+      showHome();
+    }
+
+    function renderCategoryUI() {
+      document.getElementById('activeCategoryTitle').textContent = currentCategory;
+      document.getElementById('activeCategorySubtitle').textContent = CATEGORIES[currentCategory].subtitle;
+      document.title = `VIDYAKALPA — ${currentCategory} Upload Studio`;
+
+      const pillsWrap = document.getElementById('categoryPills');
+      pillsWrap.innerHTML = CATEGORY_NAMES.map(cat => {
+        const active = cat === currentCategory;
+        const classes = active
+          ? 'px-4 py-2 rounded-full bg-golden text-ivory-light text-xs font-semibold shadow-sm transition'
+          : 'px-4 py-2 rounded-full bg-ivory-light border border-champagne text-coffee hover:border-golden hover:text-golden text-xs font-medium transition';
+        return `<button type="button" onclick="selectCategory('${cat.replace(/'/g, "\\'")}')" class="${classes}">${cat}</button>`;
+      }).join('');
+    }
+
+    function selectCategory(cat) {
+      currentCategory = cat;
+      renderCategoryUI();
+      const newUrl = `${window.location.pathname}?cat=${encodeURIComponent(cat)}`;
+      window.history.pushState({ category: cat }, '', newUrl);
+      showCategoryStudio();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function isAuthenticated() {
+      return Boolean(supabaseSession);
+    }
+
+    function requestCategory(cat) {
+      if (isAuthenticated()) {
+        selectCategory(cat);
+      } else {
+        pendingCategory = cat;
+        openAuthModal();
+      }
+    }
+
+    function showCategoryStudio() {
+      renderCategoryUI();
+      resultView.classList.add('hidden');
+      homeHero.classList.add('hidden');
+      homeCategories.classList.add('hidden');
+      homeLegal.classList.add('hidden');
+      categoryStudio.classList.remove('hidden');
+      navbar.classList.add('scrolled');
+      document.title = `VIDYAKALPA — ${currentCategory} Upload Studio`;
+    }
+
+    function showHome(event, targetId) {
+      if (event) event.preventDefault();
+      categoryStudio.classList.add('hidden');
+      resultView.classList.add('hidden');
+      homeHero.classList.remove('hidden');
+      homeCategories.classList.remove('hidden');
+      homeLegal.classList.remove('hidden');
+      if (window.scrollY <= 40) navbar.classList.remove('scrolled');
+      document.title = 'VIDYAKALPA — Where Knowledge Meets Imagination';
+      window.history.replaceState({}, '', window.location.pathname + (targetId ? `#${targetId}` : ''));
+
+      if (targetId) {
+        requestAnimationFrame(() => {
+          const target = document.getElementById(targetId);
+          if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function showGeneratedResult(pushHistory = true) {
+      if (!generatedAnalysis) return;
+      homeHero.classList.add('hidden');
+      homeCategories.classList.add('hidden');
+      homeLegal.classList.add('hidden');
+      categoryStudio.classList.add('hidden');
+      resultView.classList.remove('hidden');
+      navbar.classList.add('scrolled');
+      document.title = `VIDYAKALPA — ${generatedAnalysis.topicTitle || currentCategory}`;
+
+      document.getElementById('resultCategoryTitle').textContent = `${currentCategory} Insights`;
+      document.getElementById('resultFileName').textContent = uploadedFileInfo.size
+        ? `${uploadedFileInfo.name} (${uploadedFileInfo.size})`
+        : uploadedFileInfo.name;
+
+      const generatedImgEl = document.getElementById('resultGeneratedImg');
+      const previewImgEl = document.getElementById('resultPreviewImg');
+      const originalWrap = document.getElementById('resultOriginalWrap');
+      const diagramHeading = document.getElementById('resultDiagramHeading');
+      const outputBadge = document.getElementById('resultOutputBadge');
+
+      if (generatedAnalysis.isAiRender && generatedAnalysis.generatedImage) {
+        diagramHeading.textContent = 'AI-Generated Study Diagram';
+        outputBadge.textContent = 'AI RENDER';
+        generatedImgEl.src = generatedAnalysis.generatedImage;
+      } else {
+        diagramHeading.textContent = 'Analyzed Reference Diagram';
+        outputBadge.textContent = 'NOTES READY';
+        generatedImgEl.src = generatedAnalysis.originalImage || uploadedImageDataUrl;
+      }
+
+      if (generatedAnalysis.originalImage && generatedAnalysis.isAiRender) {
+        originalWrap.classList.remove('hidden');
+        previewImgEl.src = generatedAnalysis.originalImage;
+      } else {
+        originalWrap.classList.add('hidden');
+      }
+
+      document.getElementById('resultTopicHeading').textContent = generatedAnalysis.topicTitle || 'What the AI Found';
+      document.getElementById('resultSummaryText').textContent = generatedAnalysis.overviewEn || '';
+      document.getElementById('resultSummaryTe').textContent = generatedAnalysis.overviewTe || '';
+
+      const partsList = document.getElementById('resultBulletList');
+      partsList.replaceChildren();
+      if (!generatedAnalysis.parts.length) {
+        const note = document.createElement('li');
+        note.className = 'text-sm text-charcoal/70';
+        note.textContent = 'No distinct parts could be identified confidently in this image.';
+        partsList.append(note);
+      }
+
+      generatedAnalysis.parts.forEach((part, index) => {
+        const item = document.createElement('li');
+        item.className = 'flex items-start gap-2.5';
+        const marker = document.createElement('span');
+        marker.className = 'mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-golden text-[10px] font-bold text-ivory-light';
+        marker.textContent = String(index + 1);
+
+        const details = document.createElement('div');
+        details.className = 'space-y-0.5';
+        const name = document.createElement('strong');
+        name.className = 'font-semibold text-coffee';
+        name.textContent = part.name ? `${part.name}: ` : `Part ${index + 1}: `;
+        const descEn = document.createElement('span');
+        descEn.textContent = part.functionEn || part.description || '';
+        details.append(name, descEn);
+
+        if (part.functionTe) {
+          const descTe = document.createElement('p');
+          descTe.className = 'text-xs text-charcoal/75';
+          descTe.textContent = part.functionTe;
+          details.append(descTe);
+        }
+        if (part.studyTip) {
+          const tip = document.createElement('p');
+          tip.className = 'text-[11px] font-medium text-golden';
+          tip.textContent = `Tip: ${part.studyTip}`;
+          details.append(tip);
+        }
+
+        item.append(marker, details);
+        partsList.append(item);
+      });
+
+      const takeawaysBox = document.getElementById('resultTakeawaysBox');
+      const takeawaysList = document.getElementById('resultTakeawaysList');
+      takeawaysList.replaceChildren();
+      if (Array.isArray(generatedAnalysis.keyTakeaways) && generatedAnalysis.keyTakeaways.length) {
+        takeawaysBox.classList.remove('hidden');
+        generatedAnalysis.keyTakeaways.forEach((pt) => {
+          const li = document.createElement('li');
+          li.className = 'flex items-start gap-2';
+          li.innerHTML = `<span class="text-golden font-bold">&bull;</span><span></span>`;
+          li.querySelector('span:last-child').textContent = String(pt);
+          takeawaysList.append(li);
+        });
+      } else {
+        takeawaysBox.classList.add('hidden');
+      }
+
+      const shareLink = getCurrentShareUrl();
+      document.getElementById('resultShareLink').textContent = shareLink;
+      const qrContainer = document.getElementById('resultQrCode');
+      qrContainer.innerHTML = '';
+      if (window.QRCode) {
+        new QRCode(qrContainer, {
+          text: shareLink,
+          width: 136,
+          height: 136,
+          colorDark: '#292723',
+          colorLight: '#ffffff',
+          correctLevel: QRCode.CorrectLevel.H
+        });
+      } else {
+        qrContainer.innerHTML = '<span class="text-xs text-center text-charcoal/60">QR unavailable</span>';
+      }
+
+      document.getElementById('copyStatus').textContent = '';
+      if (pushHistory) {
+        const nextUrl = currentShareSlug
+          ? `${window.location.pathname}?share=${encodeURIComponent(currentShareSlug)}`
+          : `${window.location.pathname}?cat=${encodeURIComponent(currentCategory)}`;
+        window.history.pushState({ category: currentCategory, share: currentShareSlug }, '', nextUrl);
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    async function copyResultLink() {
+      const shareLink = getCurrentShareUrl();
+      const status = document.getElementById('copyStatus');
+      try {
+        await navigator.clipboard.writeText(shareLink);
+        status.textContent = 'Project link copied!';
+      } catch {
+        const input = document.createElement('textarea');
+        input.value = shareLink;
+        input.setAttribute('readonly', '');
+        input.style.position = 'fixed';
+        input.style.opacity = '0';
+        document.body.appendChild(input);
+        input.select();
+        document.execCommand('copy');
+        input.remove();
+        status.textContent = 'Project link copied!';
+      }
+    }
+
+    // Alert helper
+    const alertBox = document.getElementById('alertBox');
+    const alertText = document.getElementById('alertText');
+    function showAlert(msg, type = 'error') {
+      alertBox.className = 'mb-4 rounded-xl border px-4 py-3 text-xs sm:text-sm font-medium flex items-center gap-2.5';
+      if (type === 'success') {
+        alertBox.classList.add('bg-[#EFE9DF]', 'border-golden', 'text-coffee');
+      } else {
+        alertBox.classList.add('bg-[#F6E8E4]', 'border-[#B86B58]', 'text-[#6E3427]');
+      }
+      alertText.textContent = msg;
+    }
+    function hideAlert() {
+      alertBox.classList.add('hidden');
+    }
+
+    // File Upload & Drag-and-Drop
+    const fileInput = document.getElementById('fileInput');
+    const dropzone = document.getElementById('dropzone');
+    const dropzoneLabel = document.getElementById('dropzoneLabel');
+    const progressBar = document.getElementById('progressBar');
+    const progressPercent = document.getElementById('progressPercent');
+    const statusDot = document.getElementById('statusDot');
+    const statusText = document.getElementById('statusText');
+    const illustrationContainer = document.getElementById('illustrationContainer');
+    const livePreviewBox = document.getElementById('livePreviewBox');
+    const livePreviewImg = document.getElementById('livePreviewImg');
+    const liveFileName = document.getElementById('liveFileName');
+    const liveFileSize = document.getElementById('liveFileSize');
+
+    dropzone.addEventListener('click', () => fileInput.click());
+
+    ['dragenter', 'dragover'].forEach(evt => {
+      dropzone.addEventListener(evt, (e) => {
+        e.preventDefault();
+        dropzone.classList.add('border-golden');
+      });
+    });
+    ['dragleave', 'drop'].forEach(evt => {
+      dropzone.addEventListener(evt, (e) => {
+        e.preventDefault();
+        dropzone.classList.remove('border-golden');
+      });
+    });
+    dropzone.addEventListener('drop', (e) => {
+      const files = e.dataTransfer.files;
+      if (files && files[0]) handleFileSelected(files[0]);
+    });
+
+    fileInput.addEventListener('change', (e) => {
+      if (e.target.files && e.target.files[0]) {
+        handleFileSelected(e.target.files[0]);
+      }
+    });
+
+    function formatBytes(bytes) {
+      if (bytes < 1024) return `${bytes} B`;
+      if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+      return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+    }
+
+    function handleFileSelected(file) {
+      hideAlert();
+      if (!['image/png', 'image/jpeg', 'image/webp'].includes(file.type)) {
+        return showAlert('Please upload a PNG, JPG, or WEBP image.');
+      }
+      if (file.size > 6 * 1024 * 1024) {
+        return showAlert('Please choose an image smaller than 6 MB so it can be analyzed safely.');
+      }
+
+      uploadedMimeType = file.type || 'image/png';
+      uploadedFileInfo = { name: file.name, size: formatBytes(file.size) };
+      dropzoneLabel.textContent = file.name;
+      uploadComplete = false;
+      generatedAnalysis = null;
+      currentShareSlug = '';
+
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        uploadedImageDataUrl = ev.target.result;
+        livePreviewImg.src = uploadedImageDataUrl;
+        liveFileName.textContent = uploadedFileInfo.name;
+        liveFileSize.textContent = uploadedFileInfo.size;
+
+        illustrationContainer.classList.add('hidden');
+        livePreviewBox.classList.remove('hidden');
+        markImageReady();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function markImageReady() {
+      progressBar.style.width = '100%';
+      progressPercent.textContent = '100%';
+      uploadComplete = true;
+      statusDot.className = 'w-2 h-2 rounded-full bg-golden';
+      statusText.textContent = 'Image ready for AI analysis';
+    }
+
+    function resetUpload() {
+      fileInput.value = '';
+      uploadedImageDataUrl = '';
+      uploadedMimeType = 'image/png';
+      uploadedFileInfo = { name: '', size: '' };
+      generatedAnalysis = null;
+      currentShareSlug = '';
+      uploadComplete = false;
+      progressBar.style.width = '0%';
+      progressPercent.textContent = '0%';
+      dropzoneLabel.textContent = 'Drag & drop an image here, or click to browse...';
+      livePreviewBox.classList.add('hidden');
+      illustrationContainer.classList.remove('hidden');
+      statusDot.className = 'w-2 h-2 rounded-full bg-champagne';
+      statusText.textContent = 'Waiting for sample image';
+      hideAlert();
+    }
+
+    // Generate Button Action -> calls analyze-diagram + saves to generated-renders & generations
+    const generateBtn = document.getElementById('generateBtn');
+    const generateSpinner = document.getElementById('generateSpinner');
+    const generateBtnText = document.getElementById('generateBtnText');
+    const consentCheckbox = document.getElementById('consentCheckbox');
+
+    generateBtn.addEventListener('click', async () => {
+      if (!isAuthenticated()) {
+        pendingCategory = currentCategory;
+        openAuthModal();
+        return showAuthToast('Please login or register before generating image insights.');
+      }
+      hideAlert();
+      if (!uploadedImageDataUrl || !uploadComplete) {
+        return showAlert('Please upload a sample image first and wait for it to finish loading.');
+      }
+      if (!consentCheckbox.checked) {
+        return showAlert('Please check the confirmation box before clicking Generate.');
+      }
+
+      generateBtn.disabled = true;
+      generateSpinner.classList.remove('hidden');
+      generateBtnText.textContent = 'Analyzing...';
+      statusText.textContent = 'AI is analyzing parts and generating study diagram...';
+
+      try {
+        if (!supabaseClient) {
+          throw new Error('Supabase could not load. Check your internet connection and reload the page.');
+        }
+
+        const commaIdx = uploadedImageDataUrl.indexOf(',');
+        const imageBase64 = commaIdx >= 0 ? uploadedImageDataUrl.slice(commaIdx + 1) : uploadedImageDataUrl;
+
+        const { data, error } = await supabaseClient.functions.invoke('analyze-diagram', {
+          body: {
+            imageBase64,
+            mimeType: uploadedMimeType,
+            category: currentCategory
+          }
+        });
+
+        if (error) {
+          let message = error.message;
+          if (error.context instanceof Response) {
+            const details = await error.context.clone().json().catch(() => null);
+            if (details && typeof details.error === 'string') message = details.error;
+          }
+          throw new Error(message || 'Image analysis failed.');
+        }
+
+        if (!data || typeof data.overviewEn !== 'string' || !Array.isArray(data.parts)) {
+          throw new Error('The AI response was incomplete. Please try again with a clear image.');
+        }
+
+        const userId = supabaseSession?.user?.id;
+        const shareSlug = generateShareSlug();
+        let outputImagePath = null;
+        let displayDiagramUrl = uploadedImageDataUrl;
+        let isAiRender = false;
+
+        if (data.generatedImageBase64 && userId) {
+          const outMime = data.generatedImageMimeType || 'image/png';
+          const ext = outMime.includes('jpeg') || outMime.includes('jpg') ? 'jpg' : 'png';
+          const filePath = `${userId}/${shareSlug}.${ext}`;
+          const imageBlob = base64ToBlob(data.generatedImageBase64, outMime);
+
+          const { error: uploadErr } = await supabaseClient.storage
+            .from('generated-renders')
+            .upload(filePath, imageBlob, { contentType: outMime, upsert: true });
+
+          if (!uploadErr) {
+            outputImagePath = filePath;
+            const { data: pubData } = supabaseClient.storage
+              .from('generated-renders')
+              .getPublicUrl(filePath);
+            displayDiagramUrl = pubData?.publicUrl || `data:${outMime};base64,${data.generatedImageBase64}`;
+            isAiRender = true;
+          } else {
+            displayDiagramUrl = `data:${outMime};base64,${data.generatedImageBase64}`;
+            isAiRender = true;
+          }
+        } else if (data.generatedImageBase64) {
+          const outMime = data.generatedImageMimeType || 'image/png';
+          displayDiagramUrl = `data:${outMime};base64,${data.generatedImageBase64}`;
+          isAiRender = true;
+        }
+
+        if (userId) {
+          const { error: dbErr } = await supabaseClient
+            .from('generations')
+            .insert({
+              user_id: userId,
+              category: currentCategory,
+              topic_title: data.topicTitle || `${currentCategory} Study Diagram`,
+              overview_en: data.overviewEn,
+              overview_te: data.overviewTe || '',
+              parts_json: data.parts,
+              takeaways_json: Array.isArray(data.keyTakeaways) ? data.keyTakeaways : [],
+              output_image_path: outputImagePath,
+              share_slug: shareSlug
+            });
+
+          if (!dbErr) {
+            currentShareSlug = shareSlug;
+          }
+        }
+
+        generatedAnalysis = {
+          topicTitle: data.topicTitle || `${currentCategory} Insights`,
+          overviewEn: data.overviewEn,
+          overviewTe: data.overviewTe || '',
+          parts: data.parts,
+          keyTakeaways: Array.isArray(data.keyTakeaways) ? data.keyTakeaways : [],
+          generatedImage: displayDiagramUrl,
+          originalImage: uploadedImageDataUrl,
+          isAiRender
+        };
+
+        statusText.textContent = isAiRender
+          ? 'Parts explained and study diagram generated'
+          : 'Bilingual study notes generated';
+        showGeneratedResult(true);
+      } catch (error) {
+        showAlert(error.message || 'Image analysis failed. Please try again.');
+        statusText.textContent = 'AI analysis failed';
+      } finally {
+        generateBtn.disabled = false;
+        generateSpinner.classList.add('hidden');
+        generateBtnText.textContent = 'Generate';
+      }
+    });
+
+    // Preview Modal Controls
+    const previewModal = document.getElementById('previewModal');
+    const previewBtn = document.getElementById('previewBtn');
+
+    previewBtn.addEventListener('click', () => {
+      if (!isAuthenticated()) {
+        pendingCategory = currentCategory;
+        openAuthModal();
+        return showAuthToast('Please login or register before previewing image insights.');
+      }
+      hideAlert();
+      if (!uploadedImageDataUrl) {
+        return showAlert('Please upload a sample image to preview it.');
+      }
+      const meta = CATEGORIES[currentCategory];
+      document.getElementById('modalCategoryHeading').textContent = `${currentCategory} — Preview`;
+      document.getElementById('modalPreviewImg').src = uploadedImageDataUrl;
+      document.getElementById('modalFileMeta').textContent = `${uploadedFileInfo.name} (${uploadedFileInfo.size})`;
+      document.getElementById('modalSummaryText').textContent = meta.summary;
+      document.getElementById('modalBulletList').innerHTML = meta.bullets
+        .map(b => `<li class="flex items-start gap-2"><span class="text-golden font-bold">&bull;</span><span>${b}</span></li>`)
+        .join('');
+      previewModal.classList.remove('hidden');
+    });
+
+    function closePreviewModal() {
+      previewModal.classList.add('hidden');
+    }
+    previewModal.addEventListener('click', (e) => {
+      if (e.target === previewModal) closePreviewModal();
+    });
+
+    // Login and registration modal
+    const authModal = document.getElementById('auth');
+    const authToast = document.getElementById('authToast');
+    const authTabIndicator = document.getElementById('authTabIndicator');
+    const authLoginTab = document.getElementById('authLoginTab');
+    const authRegisterTab = document.getElementById('authRegisterTab');
+    const loginForm = document.getElementById('loginForm');
+    const registerForm = document.getElementById('registerForm');
+    const authCaptchaState = { login: '', register: '' };
+    let lastAuthTrigger = null;
+
+    function openAuthModal(event) {
+      if (event) event.preventDefault();
+      if (isAuthenticated()) {
+        showCategoryStudio();
+        return;
+      }
+      const requestedTab = event?.currentTarget?.dataset.authTab;
+      toggleMobileMenu(false);
+      lastAuthTrigger = document.activeElement;
+      authModal.classList.remove('hidden');
+      authModal.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('overflow-hidden');
+      if (requestedTab === 'login' || requestedTab === 'register') {
+        switchAuthTab(requestedTab);
+      }
+      generateAuthCaptcha('login');
+      generateAuthCaptcha('register');
+      document.getElementById(requestedTab === 'register' ? 'regName' : 'loginName').focus();
+    }
+
+    function closeAuthModal() {
+      authModal.classList.add('hidden');
+      authModal.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('overflow-hidden');
+      hideAuthToast();
+      if (lastAuthTrigger instanceof HTMLElement) lastAuthTrigger.focus();
+    }
+
+    function hideAuthToast() {
+      authToast.classList.add('hidden');
+    }
+
+    function showAuthToast(message, type = 'error') {
+      authToast.className = 'mb-4 rounded-xl border px-4 py-3 text-sm font-medium';
+      authToast.classList.add(
+        ...(type === 'success'
+          ? ['border-golden', 'bg-[#EFE9DF]', 'text-coffee']
+          : ['border-[#B86B58]', 'bg-[#F6E8E4]', 'text-[#6E3427]'])
+      );
+      authToast.textContent = message;
+    }
+
+    function switchAuthTab(tab) {
+      hideAuthToast();
+      const isLogin = tab === 'login';
+      loginForm.classList.toggle('hidden', !isLogin);
+      registerForm.classList.toggle('hidden', isLogin);
+      authTabIndicator.style.transform = isLogin ? 'translateX(0%)' : 'translateX(calc(100% + 12px))';
+      authLoginTab.classList.toggle('text-ivory-light', isLogin);
+      authLoginTab.classList.toggle('text-coffee', !isLogin);
+      authRegisterTab.classList.toggle('text-ivory-light', !isLogin);
+      authRegisterTab.classList.toggle('text-coffee', isLogin);
+      authLoginTab.setAttribute('aria-selected', String(isLogin));
+      authRegisterTab.setAttribute('aria-selected', String(!isLogin));
+      generateAuthCaptcha(isLogin ? 'login' : 'register');
+    }
+
+    function generateAuthCaptcha(type) {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789';
+      const code = Array.from({ length: 6 }, () => chars[Math.floor(Math.random() * chars.length)]).join('');
+      authCaptchaState[type] = code;
+
+      const canvas = document.getElementById(type === 'login' ? 'loginCaptchaCanvas' : 'regCaptchaCanvas');
+      const ctx = canvas.getContext('2d');
+      const { width, height } = canvas;
+      ctx.fillStyle = '#F5F1EB';
+      ctx.fillRect(0, 0, width, height);
+
+      for (let i = 0; i < 6; i++) {
+        ctx.strokeStyle = i % 2 === 0 ? 'rgba(217, 189, 152, 0.85)' : 'rgba(183, 138, 82, 0.35)';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(Math.random() * width, Math.random() * height);
+        ctx.lineTo(Math.random() * width, Math.random() * height);
+        ctx.stroke();
+      }
+
+      for (let i = 0; i < 24; i++) {
+        ctx.fillStyle = 'rgba(91, 70, 54, 0.25)';
+        ctx.beginPath();
+        ctx.arc(Math.random() * width, Math.random() * height, 1, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      ctx.font = 'bold 21px "Plus Jakarta Sans", sans-serif';
+      ctx.textBaseline = 'middle';
+      const spacing = width / (code.length + 1);
+      for (let i = 0; i < code.length; i++) {
+        ctx.save();
+        ctx.translate(spacing * (i + 1) - 4, height / 2 + (Math.random() * 6 - 3));
+        ctx.rotate((Math.random() - 0.5) * 0.4);
+        ctx.fillStyle = i % 2 === 0 ? '#5B4636' : '#8C6233';
+        ctx.fillText(code[i], -6, 0);
+        ctx.restore();
+      }
+    }
+
+    const regPasswordInput = document.getElementById('regPassword');
+    const strengthBar = document.getElementById('strengthBar');
+    const strengthText = document.getElementById('strengthText');
+    regPasswordInput.addEventListener('input', () => {
+      const value = regPasswordInput.value;
+      let score = 0;
+      if (value.length >= 6) score++;
+      if (value.length >= 10) score++;
+      if (/[A-Z]/.test(value) && /[0-9]/.test(value)) score++;
+      if (/[^A-Za-z0-9]/.test(value)) score++;
+
+      if (!value.length) {
+        strengthBar.style.width = '0%';
+        strengthText.textContent = '';
+      } else if (score <= 1) {
+        strengthBar.style.width = '30%';
+        strengthBar.style.backgroundColor = '#B86B58';
+        strengthText.textContent = 'Weak';
+      } else if (score === 2) {
+        strengthBar.style.width = '60%';
+        strengthBar.style.backgroundColor = '#D9BD98';
+        strengthText.textContent = 'Fair';
+      } else if (score === 3) {
+        strengthBar.style.width = '82%';
+        strengthBar.style.backgroundColor = '#B78A52';
+        strengthText.textContent = 'Good';
+      } else {
+        strengthBar.style.width = '100%';
+        strengthBar.style.backgroundColor = '#5B4636';
+        strengthText.textContent = 'Strong';
+      }
+    });
+
+    function completeAuthentication(email, fullName) {
+      document.getElementById('loginName').value = email;
+      document.getElementById('loginPassword').value = '';
+      document.getElementById('loginCaptchaInput').value = '';
+      generateAuthCaptcha('login');
+      updateAuthNavUI();
+      showAuthToast(`Welcome${fullName ? `, ${fullName}` : ''}! Login successful.`, 'success');
+
+      const destination = pendingCategory || currentCategory || 'Medical';
+      pendingCategory = null;
+      closeAuthModal();
+      selectCategory(destination);
+    }
+
+    document.querySelectorAll('a[href="#auth"]').forEach((link) => {
+      link.addEventListener('click', openAuthModal);
+    });
+    authLoginTab.addEventListener('click', () => switchAuthTab('login'));
+    authRegisterTab.addEventListener('click', () => switchAuthTab('register'));
+    authModal.addEventListener('click', (event) => {
+      if (event.target === authModal) closeAuthModal();
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && !authModal.classList.contains('hidden')) closeAuthModal();
+    });
+
+    registerForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const name = document.getElementById('regName').value.trim();
+      const email = document.getElementById('regEmail').value.trim().toLowerCase();
+      const password = regPasswordInput.value;
+      const captchaInput = document.getElementById('regCaptchaInput').value.trim();
+
+      if (!name) return showAuthToast('Please enter your full name.');
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return showAuthToast('Please enter a valid email address.');
+      if (password.length < 6) return showAuthToast('Password must be at least 6 characters long.');
+      if (captchaInput !== authCaptchaState.register) {
+        generateAuthCaptcha('register');
+        document.getElementById('regCaptchaInput').value = '';
+        return showAuthToast('Incorrect captcha code. Please try again.');
+      }
+
+      if (!supabaseClient) return showAuthToast('Supabase could not load. Check your internet connection and reload the page.');
+
+      try {
+        const { data, error } = await supabaseClient.auth.signUp({
+          email,
+          password,
+          options: { data: { full_name: name } }
+        });
+        if (error) throw error;
+
+        if (data.session) {
+          supabaseSession = data.session;
+          registerForm.reset();
+          strengthBar.style.width = '0%';
+          strengthBar.style.backgroundColor = '';
+          strengthText.textContent = '';
+          completeAuthentication(email, name);
+        } else {
+          switchAuthTab('login');
+          document.getElementById('loginName').value = email;
+          showAuthToast('We sent a confirmation link to your email. Confirm it, then log in.', 'success');
+        }
+      } catch (error) {
+        showAuthToast(error.message || 'Could not create your account. Please try again.');
+      }
+    });
+
+    loginForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const email = document.getElementById('loginName').value.trim().toLowerCase();
+      const password = document.getElementById('loginPassword').value;
+      const captchaInput = document.getElementById('loginCaptchaInput').value.trim();
+
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return showAuthToast('Please enter a valid email address.');
+      if (!password) return showAuthToast('Please enter your password.');
+      if (captchaInput !== authCaptchaState.login) {
+        generateAuthCaptcha('login');
+        document.getElementById('loginCaptchaInput').value = '';
+        return showAuthToast('Captcha did not match. Please try again.');
+      }
+
+      if (!supabaseClient) return showAuthToast('Supabase could not load. Check your internet connection and reload the page.');
+
+      try {
+        const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+        if (error) throw error;
+
+        supabaseSession = data.session;
+        completeAuthentication(email, data.user?.user_metadata?.full_name || '');
+      } catch (error) {
+        generateAuthCaptcha('login');
+        document.getElementById('loginCaptchaInput').value = '';
+        showAuthToast(error.message || 'Login failed. Check your email and password.');
+      }
+    });
+
+    // Initialize category cards
+    document.querySelectorAll('#categories article').forEach((article) => {
+      const heading = article.querySelector('h3');
+      if (!heading) return;
+      article.classList.add('cursor-pointer');
+      article.setAttribute('tabindex', '0');
+      article.setAttribute('role', 'button');
+      const openCategory = () => requestCategory(heading.textContent.trim());
+      article.addEventListener('click', openCategory);
+      article.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          openCategory();
+        }
+      });
+    });
+
+    window.addEventListener('DOMContentLoaded', async () => {
+      updateHeroTransforms();
+      updateCategoryParallax();
+      if (supabaseClient) {
+        const { data, error } = await supabaseClient.auth.getSession();
+        if (error) {
+          console.error('Unable to restore the Supabase session:', error.message);
+        } else {
+          supabaseSession = data.session;
+          updateAuthNavUI();
+        }
+      } else {
+        console.error('Supabase client did not load. Authentication is unavailable.');
+      }
+      await initCategoryFromURL();
+    });
+  </script>
+</body>
+</html>
